@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Orçamentos | Natan Cardoso</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0b132b;
+      --card: #111936;
+      --card2: #151f44;
+      --text: #ffffff;
+      --muted: #b8b8c7;
+      --green: #95ff00;
+      --green2: #72c400;
+      --cyan: #00f7ff;
+      --shadow: 0 0 25px rgba(149, 255, 0, .35);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #090f22, #0b132b, #111936);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 10, 25, .45);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 170px 8% 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-text h1 span {
+      color: var(--green);
+      text-shadow: 0 0 20px rgba(149, 255, 0, .4);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 34px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: .3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #000;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      background: #b5ff52;
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--green);
+      color: var(--green);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: var(--green);
+      color: #000;
+      transform: translateY(-5px);
+    }
+
+    .hero-card {
+      width: 420px;
+      max-width: 100%;
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      padding: 40px;
+      border-radius: 35px;
+      border: 1px solid rgba(255, 255, 255, .05);
+      box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+    }
+
+    .hero-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 25px;
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .03);
+      transition: .3s;
+    }
+
+    .price-item:hover {
+      transform: translateX(8px);
+      background: rgba(149, 255, 0, .08);
+    }
+
+    .price-item span {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .price-item strong {
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 70px;
+    }
+
+    .title span {
+      color: var(--green);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      padding: 40px 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, .05);
+      transition: .4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(149, 255, 0, .08);
+      border-radius: 50%;
+      top: -60px;
+      right: -60px;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 35px rgba(149, 255, 0, .15);
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .price {
+      font-size: 2rem;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .features li {
+      list-style: none;
+      color: #dcdcec;
+    }
+
+    .highlight {
+      border: 1px solid rgba(149, 255, 0, .4);
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(149, 255, 0, .12);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, .03);
+      border-radius: 25px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .number {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(180deg, #111936, #17224d);
+      border-top: 1px solid rgba(255, 255, 255, .05);
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+    }
+
+    .cta p {
+      max-width: 750px;
+      margin: 0 auto 35px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 40px 8%;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    @media(max-width:900px) {
+
+      header {
+        padding: 20px 5%;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      .hero {
+        padding: 150px 5% 80px;
+        flex-direction: column;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      section {
+        padding: 80px 5%;
+      }
+
+      .title,
+      .cta h2 {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media(max-width:600px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+
+      .title,
+      .cta h2 {
+        font-size: 2rem;
+      }
+
+      .card,
+      .hero-card {
+        padding: 30px 25px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .btns {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <a href="#" class="logo">Natan.dev</a>
+
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#orcamentos">Orçamentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Orçamentos profissionais para
+        <span>sites, apps e automações n8n</span>
+      </h1>
+
+      <p>
+        Desenvolvimento moderno, rápido e profissional para empresas,
+        negócios locais, criadores de conteúdo e startups.
+        Crio soluções digitais com foco em design, performance,
+        automação e conversão.
+      </p>
+
+      <div class="btns">
+
+        <a href="#orcamentos" class="btn btn-primary">
+          Ver Orçamentos
+        </a>
+
+        <a href="#contato" class="btn btn-secondary">
+          Solicitar Projeto
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-card">
+
+      <h3>Faixa de investimento</h3>
+
+      <div class="price-list">
+
+        <div class="price-item">
+          <span>Landing Page</span>
+          <strong>R$ 1.500+</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Site Profissional</span>
+          <strong>R$ 3.500+</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Aplicativo Mobile</span>
+          <strong>R$ 8.000+</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Automação n8n</span>
+          <strong>R$ 2.500+</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="orcamentos">
+
+    <h2 class="title">
+      Pacotes de <span>Orçamento</span>
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>Landing Page</h3>
+
+        <p>
+          Página moderna para negócios, produtos,
+          serviços ou campanhas.
+        </p>
+
+        <div class="price">R$ 1.500+</div>
+
+        <ul class="features">
+          <li>✔ Design moderno</li>
+          <li>✔ Responsivo para celular</li>
+          <li>✔ Botão WhatsApp</li>
+          <li>✔ SEO básico</li>
+          <li>✔ Alta performance</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">
+          Solicitar
+        </a>
+
+      </div>
+
+      <div class="card highlight">
+
+        <h3>Site Profissional</h3>
+
+        <p>
+          Site completo para empresas,
+          portfólios, marcas ou negócios.
+        </p>
+
+        <div class="price">R$ 3.500+</div>
+
+        <ul class="features">
+          <li>✔ Até 6 páginas</li>
+          <li>✔ Design premium</li>
+          <li>✔ Animações modernas</li>
+          <li>✔ SEO otimizado</li>
+          <li>✔ Formulários inteligentes</li>
+          <li>✔ Integração com redes sociais</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">
+          Solicitar
+        </a>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Aplicativos</h3>
+
+        <p>
+          Desenvolvimento de apps modernos
+          para Android e iOS.
+        </p>
+
+        <div class="price">R$ 8.000+</div>
+
+        <ul class="features">
+          <li>✔ Interface profissional</li>
+          <li>✔ Integrações API</li>
+          <li>✔ Login e autenticação</li>
+          <li>✔ Banco de dados</li>
+          <li>✔ Publicação assistida</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">
+          Solicitar
+        </a>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Automação n8n</h3>
+
+        <p>
+          Automações inteligentes para
+          economizar tempo e escalar processos.
+        </p>
+
+        <div class="price">R$ 2.500+</div>
+
+        <ul class="features">
+          <li>✔ Integração WhatsApp</li>
+          <li>✔ Fluxos automatizados</li>
+          <li>✔ APIs e Webhooks</li>
+          <li>✔ CRM automatizado</li>
+          <li>✔ Atendimento inteligente</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">
+          Solicitar
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="processo">
+
+    <h2 class="title">
+      Como funciona o <span>processo</span>
+    </h2>
+
+    <div class="process">
+
+      <div class="step">
+        <div class="number">1</div>
+        <h3>Briefing</h3>
+        <p>Você envia sua ideia, referências e objetivos.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">2</div>
+        <h3>Planejamento</h3>
+        <p>Defino estrutura, design e tecnologias do projeto.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">3</div>
+        <h3>Desenvolvimento</h3>
+        <p>Criação completa com foco em qualidade e performance.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">4</div>
+        <h3>Entrega</h3>
+        <p>Projeto publicado, otimizado e pronto para uso.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta" id="contato">
+
+    <h2>Vamos tirar seu projeto do papel?</h2>
+
+    <p>
+      Entre em contato para receber um orçamento personalizado.
+      Os valores podem variar conforme complexidade,
+      funcionalidades, integrações e prazo do projeto.
+    </p>
+
+    <div class="btns" style="justify-content:center;">
+
+      <a href="https://wa.me/5513974256252" class="btn btn-primary" target="_blank">
+        Chamar no WhatsApp
+      </a>
+
+      <a href="mailto:seuemail@email.com" class="btn btn-secondary">
+        Enviar E-mail
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 — Natan Cardoso | Desenvolvedor Fullstack & Agentes de IA. Todos os direitos reservados.
+  </footer>
+
+
+  <script src="voltar.js"></script>
+</body>
+
+</html>

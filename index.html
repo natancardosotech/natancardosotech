@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criação de Sites</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      position: relative;
+    }
+
+    .caixa-fullstack {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      color: #D9FFFF;
+      text-shadow:
+        0 0 8px rgba(180, 255, 255, 0.9),
+        0 0 20px rgba(120, 255, 255, 0.6);
+      font-size: clamp(32px, 3.2vw, 70px);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-align: center;
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .caixa-fullstack {
+        /* top: 78px; */
+        /* font-size: 42px; */
+        top: 78px;
+        font-size: 36px;
+        white-space: normal;
+        line-height: 1.05;
+        max-width: 95vw;
+        text-align: center;
+      }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+
+      <!-- BOTÃO HAMBURGUER -->
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- MENU -->
+      <ul class="nav-container" id="nav-menu">
+
+        <li>
+          <a class="link-menu">Portfólio</a>
+          <ul class="submenu">
+            <li><a class="options" href="#">Projetos N8N</a></li>
+            <li><a class="options" href="#">Front-end</a></li>
+            <li><a class="options" href="#">Back-end</a></li>
+            <li><a class="options" href="#">FullStack</a></li>
+            <li><a class="options" href="#">Dev-app</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a class="link-menu">Sobre</a>
+          <ul class="submenu">
+            <li><a class="options" href="#">Quem sou</a></li>
+            <li><a class="options" href="#">Minha missão</a></li>
+            <li><a class="options" href="#">Parceiros</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a class="link-menu">Blog</a>
+          <ul class="submenu">
+            <li><a class="options" href="#">Últimos artigos</a></li>
+            <li><a class="options" href="#">Tutoriais</a></li>
+            <li><a class="options" href="#">Dicas</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a class="link-menu">Serviços</a>
+          <ul class="submenu">
+            <li><a class="options" href="#">Consultoria</a></li>
+            <li><a class="options" href="#">Manutenção</a></li>
+            <li><a class="options" href="#">Hospedagem</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a class="link-menu disponivel">Contatos</a>
+          <ul class="submenu">
+            <li><a class="options" href="#contatos">Redes-socias</a></li>
+          </ul>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <a href="certificados.html" class="btn neon2">Meus certificados</a>
+  </header>
+
+  <section class="hero">
+    <div class="caixa-fullstack">Desenvolvedor Fullstack</div>
+
+    <div class="hero-text">
+
+      <div class="perfil">
+        <img src="img/imagens/NATAN.png" class="avatar neon3">
+        <a href="#portfolio" class="btn1">Ver Projetos</a>
+      </div>
+
+      <h1>Criação de Sites Profissionais <br>e Responsivos</h1>
+      <p>Desenvolvo sites modernos, rápidos, otimizados <br>e com agentes de IA para o seu negócio.</p>
+
+      <a href="#" class="btn-certificados">Chamar suporte IA</a>
+
+    </div>
+  </section>
+
+  <section class="services">
+
+    <div class="services-1">
+
+      <h2 class="services-title">Meus Serviços</h2>
+      <div class="cards1">
+        <div class="card-a neon">Web Design</div>
+        <div class="card-a neon">Responsividade</div>
+        <div class="card-a neon">Landing Pages</div>
+        <div class="card-a neon">SEO</div>
+        <div class="card-a neon">Performance</div>
+        <div class="card-a neon">Criação de app</div>
+      </div>
+
+      <div class="transparent">
+
+        <section class="skills">
+
+          <h1>Habilidades Técnicas</h1>
+
+          <div class="grid">
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg">
+              <p>React</p>
+            </div>
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg">
+              <p>Next.js</p>
+            </div>
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg">
+              <p>Tailwind CSS</p>
+            </div>
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg">
+              <p>TypeScript</p>
+            </div>
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+              <p>JavaScript</p>
+            </div>
+
+            <div class="card">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
+              <p>HTML5 + CSS3</p>
+            </div>
+
+          </div>
+
+        </section>
+
+  </section>
+
+  <section class="Portfólio1">
+
+  </section>
+
+  <section class="portfolio">
+
+    <h2 class="sites">Portfólio</h2>
+    <div class="cards2">
+
+      <a href="https://natancardosotech.github.io/brasa-e-pao-lanches/" target="_blank" rel="noopener"
+        class="cardportfolio">
+        <img class="circulo-imagem" src="./img/imagens/lanches.jpg" alt="Site Brasa e Pão Lanches" width="300"
+          loading="lazy">
+        <span class="explore">Explorar</span>
+      </a>
+
+      <a href="https://natancardosotech.github.io/Tudo-novo/" target="_blank" rel="noopener" class="cardportfolio">
+        <img class="circulo-imagem" src="./img/imagens/bolos.png1.png" alt="Site Tudo Novo Doces" width="300"
+          loading="lazy">
+        <span class="explore">Explorar</span>
+      </a>
+
+      <div id="portfolio" class="cardportfolio">
+        <div class="inner"></div>
+        <a href="cruzeiro.html">
+          <img class="circulo-imagem" src="./img/imagens/cruzeiro.jpg" alt="Cruzeiro" width="300" loading="lazy">
+        </a>
+        <p><a href="cruzeiro.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="cafeteria.html">
+          <img class="circulo-imagem" src="./img/imagens/Café.png" alt="Cafeteria" width="300" loading="lazy">
+        </a>
+        <p><a href="cafeteria.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="academia.html">
+          <img class="circulo-imagem" src="./img/imagens/academia.jpg" alt="Academia" width="300" loading="lazy">
+        </a>
+        <p><a href="academia.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="moda.html">
+          <img class="circulo-imagem" src="./img/imagens/moda2.jpg" alt="Moda" width="300" loading="lazy">
+        </a>
+        <p><a href="moda.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="logística.html">
+          <img class="circulo-imagem" src="./img/imagens/logistica.webp" alt="logistica" width="300" loading="lazy">
+        </a>
+        <p><a href="logística.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="idiomas.html">
+          <img class="circulo-imagem" src="./img/imagens/idiomas.jpg" alt="Idiomas" width="300" loading="lazy">
+        </a>
+        <p><a href="idiomas.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="Moedas.html">
+          <img class="circulo-imagem" src="./img/imagens/conversor.webp" alt="Moedas" width="300" loading="lazy">
+        </a>
+        <p><a href="Moedas.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="calculadora.html">
+          <img class="circulo-imagem" src="./img/imagens/calculadora.png" alt="Calculadora" width="300" loading="lazy">
+        </a>
+        <p><a href="calculadora.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="Cassino.html">
+          <img class="circulo-imagem" src="./img/imagens/cassino.webp" alt="Cassino" width="300" loading="lazy">
+        </a>
+        <p><a href="Cassino.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="#">
+          <img class="circulo-imagem" src="./img/imagens/mercado.webp" alt="Mercado" width="300" loading="lazy">
+        </a>
+        <p><a href="mercadolivre.html" class="explore">Explorar</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="#">
+          <img class="circulo-imagem" src="./img/imagens/processando.jpg" alt="Cruzeiro" width="300" loading="lazy">
+        </a>
+        <p><a href="http://localhost:5173/" class="explore">Em Breve...</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="#">
+          <img class="circulo-imagem" src="./img/imagens/processando.jpg" alt="Cruzeiro" width="300" loading="lazy">
+        </a>
+        <p><a href="#" class="explore">Em Breve...</a></p>
+      </div>
+
+      <div class="cardportfolio">
+        <a href="#">
+          <img class="circulo-imagem" src="./img/imagens/processando.jpg" alt="Cruzeiro" width="300" loading="lazy">
+        </a>
+        <p><a href="#" class="explore">Em Breve...</a></p>
+      </div>
+
+    </div>
+
+    <button class="seta-esquerda">➤</button>
+    <button class="seta-direita">➤</button>
+
+    <div>
+      <a href="#contatos" class="luz1" style="display:inline-block; overflow:hidden; border-radius:28px;">Entre em
+        Contato Agora</a>
+    </div>
+
+  </section>
+
+  <div class="Performance">
+
+    <section class="testimonials">
+      <h2>Depoimentos</h2>
+      <div class="cards3">
+        <div class="card3-c">
+          <p>"Excelente profissional! Meu site ficou incrível."</p>
+          <span>Ana Souza</span>
+        </div>
+        <div class="card3-c">
+          <p>"Muito satisfeito com os resultados."</p>
+          <span>Carlos Lima</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 class="slogan">Transforme seu negócio com um site profissional</h2>
+      <a href="#contatos" class="btn neon2" style="display:inline-block; overflow:hidden; border-radius:28px;">Solicitar
+        Orçamento</a>
+    </section>
+
+    <footer>
+
+      <div class="roxo">
+        <div class="card-b">Interfaces modernas</div>
+        <div class="card-b">Ultrarrápidas</div>
+        <div class="card-b">Otimizadas para SEO</div>
+        <div class="card-b">Pronto para atrair leads</div>
+      </div>
+
+      <div class="myprojects">
+
+        <section class="contatos">
+          <h2>Contatos</h2>
+
+          <div id="contatos" class="container-contatos"></div>
+
+          <div class="redes-sociais">
+
+            <div class="contact">
+              <a href="https://mail.google.com/mail/u/1/#inbox" target="blank">
+                <div class="icon"><img class="email" src="./img/imagens/E-mail.png" alt="E-mail" width="50"
+                    loading="lazy"></div>
+              </a>
+              <h3>E-mail</h3>
+              <p>natancardoso.tech
+                <br>@gmail.com
+              </p>
+            </div>
+
+            <div class="contact">
+              <a href="https://wa.me/5513974256252" target="blank">
+                <div class="icon"><img class="Telefone" src="./img/imagens/Telefone.png" alt="WhatsApp" width="50"
+                    loading="lazy"> </div>
+              </a>
+              <h3>Telefone</h3>
+              <p>(13)97425-6252</p>
+            </div>
+
+            <div class="contact">
+              <a href="https://www.linkedin.com/in/natan-cardoso-tech/" target="blank">
+                <div class="icon"><img class="Linkedin" src="./img/imagens/Linkedin.png" alt="Linkedin" width="50"
+                    loading="lazy"></div>
+              </a>
+              <h3>Linkedin</h3>
+              <p>Natan Cardoso</p>
+            </div>
+
+            <div class="contact">
+              <a href="https://github.com/natancardosotech/natancardosotech" target="blank">
+                <div class="icon"><img class="GitHub" src="./img/imagens/Git Hub.png" alt="Github" width="50"
+                    loading="lazy"></div>
+              </a>
+              <h3>Github</h3>
+              <p>natancardosotech</p>
+            </div>
+
+          </div>
+
+      </div>
+      </section>
+
+      <div class="cards4">
+
+        <div class="card4-d">
+
+          <button class="luz"
+            onclick="window.location.href='https://natancardosotech.github.io/calculadora-visitantes/'">
+            Analisar orçamentos
+          </button>
+
+        </div>
+
+        <p class="authorship">© 2026 — Natan Cardoso | Dev Fullstack. Todos os direitos
+          reservados.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="VoyagePro Agência de Viagens - Pacotes nacionais e internacionais. Cruzeiros, city breaks, roteiros personalizados e experiências únicas. Reserve hoje e viaje com segurança.">
+    <title>VoyagePro • Descubra o Mundo</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        :root {
+            --primary: #ff441e;
+
+        }
+
+
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('https://picsum.photos/id/1015/1920/1080');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-title {
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--primary);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 25px 25px 0 -10px rgba(30, 144, 255, 0.15);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary) var(--scroll), transparent var(--scroll));
+            z-index: 50;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="tail-container">
+    <!-- SCROLL PROGRESS -->
+    <div id="scrollProgress" class="scroll-progress"></div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-950 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-[#1e90ff] rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        ✈️
+                    </div>
+                    <div>
+                        <h1 class="logo-font text-3xl font-bold tracking-tighter text-white">VoyagePro</h1>
+                    </div>
+                    <span class="text-xs font-medium tracking-[2px] text-zinc-400 -mt-1">AGÊNCIA</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-10 text-white">
+                    <a href="#inicio" onclick="smoothScrollTo('inicio')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Início</a>
+                    <a href="#sobre" onclick="smoothScrollTo('sobre')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Sobre</a>
+                    <a href="#destinos" onclick="smoothScrollTo('destinos')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Destinos</a>
+                    <a href="#experts" onclick="smoothScrollTo('experts')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Consultores</a>
+                    <a href="#pacotes" onclick="smoothScrollTo('pacotes')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Pacotes</a>
+                    <a href="#galeria" onclick="smoothScrollTo('galeria')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Galeria</a>
+                    <a href="#contato" onclick="smoothScrollTo('contato')"
+                        class="nav-link text-sm font-medium uppercase tracking-widest">Contato</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/5511999999999" target="_blank"
+                        class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-6 py-3 rounded-2xl">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span class="hidden sm:inline">Fale com a equipe</span>
+                    </a>
+
+                    <!-- Reserva -->
+                    <button onclick="abrirModalMatricula()"
+                        class="bg-[#1e90ff] hover:bg-[#3aa0ff] text-white font-semibold px-8 py-3 rounded-2xl flex items-center gap-2 text-sm uppercase tracking-wider shadow-lg shadow-[#1e90ff]/50">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        RESERVE AGORA
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-white text-3xl">
+                        <i id="menuIcon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-zinc-900 border-t border-zinc-800 px-6 py-6">
+                <div class="flex flex-col gap-6 text-white text-lg">
+                    <a href="#inicio" onclick="toggleMobileMenu();smoothScrollTo('inicio')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-house w-6"></i> Início</a>
+                    <a href="#sobre" onclick="toggleMobileMenu();smoothScrollTo('sobre')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-info-circle w-6"></i> Sobre Nós</a>
+                    <a href="#destinos" onclick="toggleMobileMenu();smoothScrollTo('destinos')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-map w-6"></i> Destinos</a>
+                    <a href="#experts" onclick="toggleMobileMenu();smoothScrollTo('experts')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-user-tie w-6"></i> Consultores</a>
+                    <a href="#pacotes" onclick="toggleMobileMenu();smoothScrollTo('pacotes')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-suitcase-rolling w-6"></i> Pacotes</a>
+                    <a href="#galeria" onclick="toggleMobileMenu();smoothScrollTo('galeria')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-images w-6"></i> Galeria</a>
+                    <a href="#contato" onclick="toggleMobileMenu();smoothScrollTo('contato')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-envelope w-6"></i> Contato</a>
+
+                    <div class="pt-4 border-t border-zinc-700">
+                        <button onclick="toggleMobileMenu();abrirModalMatricula()"
+                            class="w-full bg-[#1e90ff] text-white py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-plane-departure"></i>
+                            RESERVE SUA VIAGEM
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg h-screen flex items-center text-white relative">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="max-w-2xl">
+                <div
+                    class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl mb-6 text-sm font-medium">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    MELHORES DESTINOS 2026
+                </div>
+
+                <h1 class="text-6xl md:text-7xl font-bold logo-font leading-none tracking-tighter mb-4">
+                    O SEU DESTINO.<br>
+                    A SUA PRÓXIMA<br>
+                    <span class="text-[#1e90ff]">EXPERIÊNCIA.</span>
+                </h1>
+
+                <p class="text-xl text-zinc-300 mb-10 max-w-md">
+                    Roteiros exclusivos, suporte 24/7 e ofertas especiais para famílias, casais e aventureiros.
+                    Viaje com quem entende do mundo.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="abrirModalMatricula()"
+                        class="bg-[#1e90ff] hover:scale-105 text-white text-xl font-semibold px-10 py-6 rounded-3xl flex items-center gap-4 shadow-2xl shadow-[#1e90ff]/40">
+                        <span>RESERVE SUA VIAGEM</span>
+                        <i class="fa-solid fa-arrow-right text-2xl"></i>
+                    </button>
+
+                    <a href="#destinos" onclick="smoothScrollTo('destinos')"
+                        class="border-2 border-white/80 hover:border-white text-white text-xl font-medium px-10 py-6 rounded-3xl flex items-center gap-4 backdrop-blur-md">
+                        VER DESTINOS
+                    </a>
+
+                    <div class="flex items-center gap-3 ml-4">
+                        <div class="flex -space-x-4">
+                            <img src="https://picsum.photos/id/64/48/48" alt=""
+                                class="w-8 h-8 object-cover rounded-2xl border-2 border-white">
+                            <img src="https://picsum.photos/id/1009/48/48" alt=""
+                                class="w-8 h-8 object-cover rounded-2xl border-2 border-white">
+                            <img src="https://picsum.photos/id/201/48/48" alt=""
+                                class="w-8 h-8 object-cover rounded-2xl border-2 border-white">
+                        </div>
+                        <div class="text-sm">
+                            <p class="font-semibold">+52.000 viajantes</p>
+                            <p class="text-green-400 flex items-center gap-1"><i class="fa-solid fa-check"></i>
+                                satisfeitos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust signals -->
+                <div class="mt-16 flex flex-wrap gap-x-8 gap-y-4 text-sm items-center">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-award text-[#1e90ff] text-2xl"></i>
+                        <div>
+                            <p class="font-semibold">Prêmio Agência</p>
+                            <p class="text-zinc-400">Melhor Atendimento 2025</p>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-white/30"></div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-headset text-[#1e90ff] text-2xl"></i>
+                        <div>
+                            <p class="font-semibold">Suporte 24/7</p>
+                            <p class="text-zinc-400">Assistência antes, durante e depois da viagem</p>
+                        </div>
+                    </div>
+                    <div class="h-8 w-px bg-white/30"></div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-[#1e90ff] text-2xl"></i>
+                        <div>
+                            <p class="font-semibold">Viagem segura</p>
+                            <p class="text-zinc-400">Seguro e protocolos atualizados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating stats -->
+        <div
+            class="hidden xl:flex absolute bottom-12 right-12 bg-white/10 backdrop-blur-3xl rounded-3xl px-8 py-6 border border-white/20 shadow-2xl flex-col gap-6">
+            <div class="flex items-center gap-8">
+                <div>
+                    <p class="text-5xl font-bold text-[#1e90ff]">+120</p>
+                    <p class="text-sm uppercase tracking-widest">Destinos exclusivos</p>
+                </div>
+                <div class="text-4xl text-white/30">•</div>
+                <div>
+                    <p class="text-5xl font-bold text-white">4.9</p>
+                    <p class="text-sm uppercase tracking-widest flex items-center"><i
+                            class="fa-solid fa-star text-yellow-400"></i> Avaliação média</p>
+                </div>
+            </div>
+            <div class="text-xs uppercase font-medium flex items-center gap-2 text-white/70">
+                <div class="flex-1 h-px bg-white/30"></div>
+                EXPERIÊNCIAS INESQUECÍVEIS
+                <div class="flex-1 h-px bg-white/30"></div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 flex flex-col items-center text-white/70 text-xs tracking-widest">
+            <i class="fa-solid fa-chevron-down animate-bounce text-2xl mb-1"></i>
+            ROLE PARA CONHECER
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-7">
+                    <div class="text-[#1e90ff] font-semibold tracking-widest text-sm mb-3">DESDE 2008 • BRASIL E MUNDO
+                    </div>
+                    <h2 class="text-5xl font-bold text-zinc-950 leading-none mb-8">
+                        Mais que viagens.<br>
+                        Experiências <span class="text-[#1e90ff]">personalizadas</span> para você.
+                    </h2>
+                    <div class="prose text-lg text-zinc-600 max-w-2xl">
+                        <p>Na VoyagePro criamos roteiros sob medida, combinando cultura, aventura e conforto para cada
+                            tipo de viajante.</p>
+                        <p>Equipe local, parcerias exclusivas e atendimento 24h — sua viagem planeada com segurança e
+                            estilo.</p>
+                    </div>
+
+                    <div class="mt-12 grid grid-cols-3 gap-8">
+                        <div>
+                            <p class="text-6xl font-bold text-[#1e90ff]">120+</p>
+                            <p class="font-semibold text-zinc-700">Destinos curados</p>
+                        </div>
+                        <div>
+                            <p class="text-6xl font-bold text-[#1e90ff]">18</p>
+                            <p class="font-semibold text-zinc-700">Anos de experiência</p>
+                        </div>
+                        <div>
+                            <p class="text-6xl font-bold text-[#1e90ff]">52.000</p>
+                            <p class="font-semibold text-zinc-700">Viajantes satisfeitos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-zinc-100 rounded-3xl overflow-hidden aspect-video relative">
+                        <img src="https://picsum.photos/id/1016/1200/800" alt="Destinos VoyagePro"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
+                            <div class="text-white">
+                                <p class="flex items-center gap-2"><i class="fa-solid fa-video"></i> Vídeo institucional
+                                </p>
+                                <p class="text-3xl font-semibold">Conheça nossos roteiros em 90 segundos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUE ESCOLHER A VOYAGEPRO -->
+    <section class="py-20 bg-zinc-950 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-[#1e90ff] text-sm font-semibold tracking-widest">VANTAGENS EXCLUSIVAS</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-3">Por que viajar com a VoyagePro</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card-hover">
+                    <div
+                        class="w-14 h-14 bg-[#1e90ff]/10 text-[#1e90ff] rounded-2xl flex items-center justify-center text-4xl mb-6">
+                        🌍
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Roteiros exclusivos</h3>
+                    <p class="text-zinc-400">Destinos selecionados por especialistas para experiências autênticas e
+                        seguras.</p>
+                    <ul class="mt-8 space-y-4 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Guias
+                            locais certificados</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-400"></i> Suporte
+                            24/7</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card-hover">
+                    <div
+                        class="w-14 h-14 bg-[#1e90ff]/10 text-[#1e90ff] rounded-2xl flex items-center justify-center text-4xl mb-6">
+                        ✈️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Ofertas e facilidades</h3>
+                    <p class="text-zinc-400">Parcelamento, upgrades exclusivos e tarifas negociadas com parceiros
+                        premium.</p>
+                    <div class="mt-8 text-xs bg-white/5 rounded-2xl p-4 flex items-center justify-between">
+                        <div>Desconto médio</div>
+                        <div class="font-mono text-3xl text-[#1e90ff]">−18%</div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card-hover">
+                    <div
+                        class="w-14 h-14 bg-[#1e90ff]/10 text-[#1e90ff] rounded-2xl flex items-center justify-center text-4xl mb-6">
+                        🧭
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Roteiros personalizados</h3>
+                    <p class="text-zinc-400">Planejamento sob medida para casais, famílias, eventos e viagens
+                        corporativas.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-zinc-900 rounded-3xl p-8 card-hover">
+                    <div
+                        class="w-14 h-14 bg-[#1e90ff]/10 text-[#1e90ff] rounded-2xl flex items-center justify-center text-4xl mb-6">
+                        🛳️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Experiências completas</h3>
+                    <p class="text-zinc-400">Pacotes que combinam hospedagem, passeios e experiências exclusivas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINOS -->
+    <section id="destinos" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-[#1e90ff] font-semibold text-sm">DESTINOS</span>
+                    <h2 class="text-5xl font-bold text-zinc-950">Roteiros que inspiram</h2>
+                </div>
+                <a href="#" onclick="alert('Em breve: página completa de roteiros!')"
+                    class="text-[#1e90ff] font-semibold flex items-center gap-2 hover:gap-4">
+                    VER TODOS OS DESTINOS
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="group bg-zinc-900 text-white rounded-3xl overflow-hidden">
+                    <div class="h-40 bg-[url('img/Brasil.jpg')] bg-cover flex items-end p-6">
+                        <span class="text-xs uppercase tracking-widest bg-black/70 px-4 py-1 rounded-3xl">BRASIL</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl">Rota Nordeste</h4>
+                        <p class="text-zinc-400 text-sm mt-1">7 dias • Praias e cultura local</p>
+                    </div>
+                </div>
+
+                <div class="group bg-zinc-900 text-white rounded-3xl overflow-hidden">
+                    <div class="h-40 bg-[url('img/Europa.webp')] bg-cover flex items-end p-6">
+                        <span class="text-xs uppercase tracking-widest bg-black/70 px-4 py-1 rounded-3xl">EUROPA</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl">Circuito Clássico</h4>
+                        <p class="text-zinc-400 text-sm mt-1">10 dias • Cidades históricas</p>
+                    </div>
+                </div>
+
+                <div class="group bg-zinc-900 text-white rounded-3xl overflow-hidden">
+                    <div class="h-40 bg-[url('img/Asia.webp')] bg-cover flex items-end p-6">
+                        <span class="text-xs uppercase tracking-widest bg-black/70 px-4 py-1 rounded-3xl">ASIA</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl">Templos & Sabores</h4>
+                        <p class="text-zinc-400 text-sm mt-1">12 dias • Imersão cultural</p>
+                    </div>
+                </div>
+
+                <div class="group bg-zinc-900 text-white rounded-3xl overflow-hidden">
+                    <div class="h-40 bg-[url('img/Natureza.webp')] bg-cover flex items-end p-6">
+                        <span
+                            class="text-xs uppercase tracking-widest bg-black/70 px-4 py-1 rounded-3xl">NATUREZA</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl">Natureza & Aventura</h4>
+                        <p class="text-zinc-400 text-sm mt-1">8 dias • Trilhas e parques</p>
+                    </div>
+                </div>
+
+
+                <div class="group bg-zinc-900 text-white rounded-3xl overflow-hidden relative">
+                    <div class="h-40 bg-[url('img/CruzeiroLuxo.jpg')] bg-cover flex items-end p-6">
+                        <span
+                            class="text-xs uppercase tracking-widest bg-black/70 px-4 py-1 rounded-3xl">CRUZEIROS</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-semibold text-xl">Cruzeiros de luxo</h4>
+                        <p class="text-zinc-400 text-sm mt-1">7 a 14 dias • Tudo incluso</p>
+                        <span
+                            class="absolute top-6 right-6 bg-[#1e90ff] text-white text-[10px] px-3 py-1 rounded-3xl font-bold">EM
+                            DESTAQUE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTS -->
+    <section id="experts" class="py-24 bg-zinc-950 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="px-5 py-2 bg-white/10 rounded-3xl text-sm">NOSSA EQUIPE</span>
+                <h2 class="text-5xl font-bold mt-4">Consultores de viagem especializados</h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="relative mx-auto w-64 h-64">
+                        <img src="https://picsum.photos/id/64/600/600" alt="João Mendes"
+                            class="w-full h-full object-cover rounded-3xl">
+                        <div
+                            class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#1e90ff] text-white text-xs font-bold px-8 py-2 rounded-3xl">
+                            Chefe de Roteiros</div>
+                    </div>
+                    <h4 class="mt-8 text-2xl font-semibold">João Mendes</h4>
+                    <p class="text-zinc-400">Especialista em Europa • 15 anos de experiência</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="relative mx-auto w-64 h-64">
+                        <img src="img/Mariana Costa.webp" alt="Mariana Costa"
+                            class="w-full h-full object-cover rounded-3xl">
+                        <div
+                            class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#1e90ff] text-white text-xs font-bold px-8 py-2 rounded-3xl">
+                            Consultora de Luxo</div>
+                    </div>
+                    <h4 class="mt-8 text-2xl font-semibold">Mariana Costa</h4>
+                    <p class="text-zinc-400">Cruzeiros & Resorts • Viagens premium</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="relative mx-auto w-64 h-64">
+                        <img src="img/Lucas FErreira.webp" alt="Lucas Ferreira"
+                            class="w-full h-full object-cover rounded-3xl">
+                        <div
+                            class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#1e90ff] text-white text-xs font-bold px-8 py-2 rounded-3xl">
+                            Aventuras</div>
+                    </div>
+                    <h4 class="mt-8 text-2xl font-semibold">Lucas Ferreira</h4>
+                    <p class="text-zinc-400">Expedições e natureza • Guias locais</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="relative mx-auto w-64 h-64">
+                        <img src="img/Especialista.webp" alt="Beatriz Lima"
+                            class="w-full h-full object-cover rounded-3xl">
+                        <div
+                            class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-[#1e90ff] text-white text-xs font-bold px-8 py-2 rounded-3xl">
+                            Especialista Ásia</div>
+                    </div>
+                    <h4 class="mt-8 text-2xl font-semibold">Beatriz Lima</h4>
+                    <p class="text-zinc-400">Imersões culturais • Roteiros customizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACOTES -->
+    <section id="pacotes" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16">
+                <span class="text-[#1e90ff]">ESCOLHA O SEU</span>
+                <h2 class="text-5xl font-bold text-zinc-950 mt-3">Pacotes que combinam com o seu estilo de viagem</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Pacote Econômico -->
+                <div class="border border-zinc-200 rounded-3xl p-8 flex flex-col">
+                    <div class="flex-1">
+                        <p class="uppercase text-sm font-semibold text-zinc-500">ECONÔMICO</p>
+                        <div class="flex items-baseline mt-4">
+                            <span class="text-7xl font-bold">R$ 1.299</span>
+                            <span class="text-2xl text-zinc-400 ml-2">/pacote</span>
+                        </div>
+                        <ul class="mt-10 space-y-6 text-zinc-600">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Acomodações 3★</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Passagens inclusas</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Traslados básicos</li>
+                            <li class="flex items-start gap-3 opacity-40"><i class="fa-solid fa-xmark mt-1"></i>
+                                Passeios premium</li>
+                        </ul>
+                    </div>
+                    <button onclick="escolherPlano(1)"
+                        class="mt-12 border-2 border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white font-semibold py-6 rounded-2xl text-lg">Escolher
+                        Econômico</button>
+                </div>
+
+                <!-- Pacote Favorito -->
+                <div class="border-2 border-[#1e90ff] rounded-3xl p-8 flex flex-col relative">
+                    <div
+                        class="absolute -top-4 right-8 bg-[#1e90ff] text-white text-xs font-bold px-6 py-1 rounded-b-3xl">
+                        MAIS VENDIDO</div>
+                    <div class="flex-1">
+                        <p class="uppercase text-sm font-semibold text-[#1e90ff]">PRIME</p>
+                        <div class="flex items-baseline mt-4">
+                            <span class="text-7xl font-bold">R$ 2.899</span>
+                            <span class="text-2xl text-zinc-400 ml-2">/pacote</span>
+                        </div>
+                        <ul class="mt-10 space-y-6 text-zinc-600">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Hotéis 4★/5★</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Passeios inclusos</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Seguro viagem</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Assistência 24h</li>
+                        </ul>
+                    </div>
+                    <button onclick="escolherPlano(2)"
+                        class="mt-12 bg-[#1e90ff] text-white font-semibold py-6 rounded-2xl text-lg">Escolher
+                        Prime</button>
+                </div>
+
+                <!-- Pacote Luxury -->
+                <div class="border border-zinc-200 rounded-3xl p-8 flex flex-col">
+                    <div class="flex-1">
+                        <p class="uppercase text-sm font-semibold text-zinc-500">LUXURY</p>
+                        <div class="flex items-baseline mt-4">
+                            <span class="text-7xl font-bold">R$ 6.499</span>
+                            <span class="text-2xl text-zinc-400 ml-2">/pacote</span>
+                        </div>
+                        <ul class="mt-10 space-y-6 text-zinc-600">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Hotéis 5★ e experiências VIP</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Transfers privativos</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Concierge dedicado</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check mt-1 text-[#1e90ff]"></i>
+                                Eventos exclusivos</li>
+                        </ul>
+                    </div>
+                    <button onclick="escolherPlano(3)"
+                        class="mt-12 border-2 border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white font-semibold py-6 rounded-2xl text-lg">Escolher
+                        Luxury</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA / DEPOIMENTOS -->
+    <section id="galeria" class="py-24 bg-zinc-950 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Depoimentos -->
+                <div class="lg:col-span-5">
+                    <h2 class="text-4xl font-bold mb-8">O que nossos viajantes dizem</h2>
+
+                    <div class="space-y-8">
+                        <div class="bg-white/5 backdrop-blur-xl p-8 rounded-3xl">
+                            <div class="flex gap-4 mb-6">
+                                <div class="text-yellow-400 text-3xl">★★★★★</div>
+                            </div>
+                            <p class="text-xl">"A viagem foi impecável — tudo organizado, guias excepcionais e surpresas
+                                incríveis. Voltarei a reservar com a VoyagePro."</p>
+                            <div class="mt-8 flex items-center gap-4">
+                                <img src="img/Rafael.webp" class="w-12 h-12 rounded-2xl" alt="">
+                                <div>
+                                    <p class="font-semibold">Rafael Mendes</p>
+                                    <p class="text-sm text-zinc-400">São Paulo • 3 viagens</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 backdrop-blur-xl p-8 rounded-3xl">
+                            <div class="flex gap-4 mb-6">
+                                <div class="text-yellow-400 text-3xl">★★★★☆</div>
+                            </div>
+                            <p class="text-xl">"Roteiro perfeito para a família. Atendimento humano e rápido.
+                                Recomendamos a equipe para qualquer viagem."</p>
+                            <div class="mt-8 flex items-center gap-4">
+                                <img src="https://picsum.photos/id/1009/64/64" class="w-12 h-12 rounded-2xl" alt="">
+                                <div>
+                                    <p class="font-semibold">Juliana Alves</p>
+                                    <p class="text-sm text-zinc-400">Rio de Janeiro • Família</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Galeria de fotos -->
+                <div class="lg:col-span-7">
+                    <div class="grid grid-cols-3 gap-4">
+                        <img src="https://picsum.photos/id/1015/600/800" alt=""
+                            class="rounded-3xl aspect-[4/5] object-cover">
+                        <div class="space-y-4">
+                            <img src="img/Viajante 1.webp" alt="" class="rounded-3xl">
+                            <img src="img/Viajante 2.webp" alt="" class="rounded-3xl">
+                        </div>
+                        <div class="space-y-4">
+                            <img src="img/Viajante3.webp" alt="" class="rounded-3xl">
+                            <img src="https://picsum.photos/id/1009/600/800" alt=""
+                                class="rounded-3xl aspect-[4/5] object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <div class="bg-gradient-to-r from-[#1e90ff] to-indigo-600 py-16 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-5xl font-bold">Pronto para embarcar?</h2>
+            <p class="text-2xl mt-4 max-w-lg mx-auto">Primeira consultoria gratuita e condições especiais para reservas
+                antecipadas. Garanta sua vaga hoje.</p>
+            <button onclick="abrirModalMatricula()"
+                class="mt-10 text-2xl bg-white text-[#1e90ff] px-16 py-7 rounded-3xl font-bold inline-flex items-center gap-4 hover:scale-105">
+                QUERO MINHA COTAÇÃO
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="text-xs mt-6 opacity-75">* Válido para novas reservas • Promoções sujeitas à disponibilidade.</p>
+        </div>
+    </div>
+
+    <!-- CONTATO + MAPA -->
+    <section id="contato" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-5xl font-bold text-zinc-950 mb-8">Vamos planejar sua próxima viagem?</h2>
+                    <form id="contactForm" onsubmit="enviarFormulario(event)" class="space-y-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-sm font-medium block mb-2">Seu nome</label>
+                                <input type="text" id="nome" required
+                                    class="w-full border border-zinc-300 focus:border-[#1e90ff] rounded-2xl px-6 py-6 text-lg">
+                            </div>
+                            <div>
+                                <label class="text-sm font-medium block mb-2">Telefone / WhatsApp</label>
+                                <input type="tel" id="telefone" required
+                                    class="w-full border border-zinc-300 focus:border-[#1e90ff] rounded-2xl px-6 py-6 text-lg">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium block mb-2">Melhor horário para contato</label>
+                            <div class="flex gap-4 flex-wrap">
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked
+                                        class="accent-[#1e90ff]"> Manhã</label>
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox"
+                                        class="accent-[#1e90ff]"> Tarde</label>
+                                <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" checked
+                                        class="accent-[#1e90ff]"> Noite</label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium block mb-2">Interesse</label>
+                            <textarea id="mensagem" rows="4" placeholder="Lua de mel, família, aventura, cruzeiro..."
+                                class="w-full border border-zinc-300 focus:border-[#1e90ff] rounded-2xl px-6 py-6 text-lg"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-[#1e90ff] text-white py-7 text-xl font-semibold rounded-3xl">ENVIAR •
+                            RECEBER PROPOSTA EM ATÉ 24H</button>
+                    </form>
+                </div>
+
+                <div class="bg-zinc-950 text-white rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-8">Endereço</h3>
+                        <p class="text-3xl">Avenida das Viagens, 123<br>Centro, São Paulo – SP</p>
+                        <p class="mt-12 text-zinc-400">Atendimento online 24h • Consultoria personalizada</p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="bg-zinc-900 rounded-2xl p-6 text-center">
+                            <p class="text-[#1e90ff] text-sm mb-1">📍 NO GOOGLE MAPS</p>
+                            <p class="text-4xl font-bold">4.9 ★★★★☆</p>
+                            <p class="text-xs mt-4">• Atendimento premiado • Parceiros internacionais</p>
+                        </div>
+
+                        <div class="flex justify-center gap-8 mt-12 text-4xl">
+                            <i onclick="window.open('https://instagram.com/voyagepro','_blank')"
+                                class="fa-brands fa-instagram cursor-pointer"></i>
+                            <i onclick="window.open('https://youtube.com/voyagepro','_blank')"
+                                class="fa-brands fa-youtube cursor-pointer"></i>
+                            <i onclick="window.open('https://tiktok.com/@voyagepro','_blank')"
+                                class="fa-brands fa-tiktok cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 text-white py-16">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 bg-[#1e90ff] rounded-2xl flex items-center justify-center text-3xl">✈️</div>
+                        <h1 class="logo-font text-4xl">VoyagePro</h1>
+                    </div>
+                    <p class="text-sm text-zinc-400">Transformando viagens em memórias desde 2008</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Destinos</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li><a href="#" class="hover:text-white">Cidades</a></li>
+                        <li><a href="#" class="hover:text-white">Praias</a></li>
+                        <li><a href="#" class="hover:text-white">Aventura</a></li>
+                        <li><a href="#" class="hover:text-white">Cruzeiros</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Pacotes</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li><a href="#" class="hover:text-white">Econômico</a></li>
+                        <li><a href="#" class="hover:text-white">Prime</a></li>
+                        <li><a href="#" class="hover:text-white">Luxury</a></li>
+                        <li><a href="#" class="hover:text-white">Corporativo</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">VoyagePro</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li><a href="#" class="hover:text-white">Sobre nós</a></li>
+                        <li><a href="#" class="hover:text-white">Carreiras</a></li>
+                        <li><a href="#" class="hover:text-white">Parceiros</a></li>
+                        <li><a href="#" class="hover:text-white">Press</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2 md:col-span-1">
+                    <p class="text-xs uppercase tracking-widest mb-4">BAIXE NOSSO APP</p>
+                    <div class="flex gap-4">
+                        <div class="bg-white text-black rounded-2xl px-6 py-3 text-center flex-1">
+                            <i class="fa-brands fa-apple text-3xl"></i>
+                            <p class="text-xs mt-1">App Store</p>
+                        </div>
+                        <div class="bg-white text-black rounded-2xl px-6 py-3 text-center flex-1">
+                            <i class="fa-brands fa-google-play text-3xl"></i>
+                            <p class="text-xs mt-1">Google Play</p>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-zinc-500 mt-8">© 2026 VoyagePro Agência de Viagens LTDA.<br>Todos os
+                        direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL RESERVA -->
+    <div onclick="if(event.target.id === 'modalMatricula') fecharModalMatricula()" id="modalMatricula"
+        class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+
+        <div onclick="event.stopImmediatePropagation()"
+            class="bg-white rounded-3xl max-w-xl w-full mx-4 overflow-hidden">
+
+            <div class="px-10 pt-10 pb-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-4xl font-bold">Solicitar Cotação</h3>
+                        <p class="text-zinc-600">Consultoria inicial gratuita • Resposta em até 24h <span
+                                class="text-[#1e90ff]">GRÁTIS</span></p>
+                    </div>
+                    <button onclick="fecharModalMatricula()"
+                        class="text-4xl text-zinc-300 hover:text-zinc-500">×</button>
+                </div>
+
+                <form id="matriculaForm" onsubmit="finalizarMatricula(event)" class="mt-8 space-y-6">
+                    <input type="text" id="modalNome" placeholder="Nome completo" required
+                        class="w-full border border-zinc-200 rounded-2xl px-7 py-5 text-lg">
+                    <input type="tel" id="modalTelefone" placeholder="(11) 99999-9999" required
+                        class="w-full border border-zinc-200 rounded-2xl px-7 py-5 text-lg">
+                    <input type="email" id="modalEmail" placeholder="seu@email.com"
+                        class="w-full border border-zinc-200 rounded-2xl px-7 py-5 text-lg">
+
+                    <div class="flex gap-4">
+                        <select id="modalIdade" class="flex-1 border border-zinc-200 rounded-2xl px-7 py-5 text-lg">
+                            <option value="">Tipo de viagem</option>
+                            <option value="lua-de-mel">Lua de mel</option>
+                            <option value="familia" selected>Viagem em família</option>
+                            <option value="aventura">Aventura</option>
+                            <option value="corporativa">Corporativa</option>
+                        </select>
+
+                        <select id="modalObjetivo" class="flex-1 border border-zinc-200 rounded-2xl px-7 py-5 text-lg">
+                            <option value="">Orçamento aproximado</option>
+                            <option value="1500">Até R$1.500</option>
+                            <option value="3000" selected>R$1.500 - R$3.000</option>
+                            <option value="5000">Acima de R$3.000</option>
+                        </select>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-7 bg-[#1e90ff] text-white text-2xl font-semibold rounded-3xl">SOLICITAR
+                        COTAÇÃO</button>
+                </form>
+            </div>
+
+            <div class="bg-zinc-100 px-10 py-6 text-xs flex items-center justify-between text-zinc-500">
+                <div>✅ Sem compromisso • ✅ Alterações fáceis</div>
+                <div>Respondemos em até 24h</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Script adaptado para VoyagePro
+         */
+
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {},
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+
+        // Inicializa Tailwind
+        document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(initializeTailwind()))
+
+        // Scroll progress bar
+        function updateScrollProgress() {
+            const scrollTop = window.scrollY
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+            const scrollPercent = (scrollTop / docHeight) * 100
+            document.getElementById('scrollProgress').style.setProperty('--scroll', `${scrollPercent}%`)
+        }
+
+        // Smooth scroll
+        function smoothScrollTo(section) {
+            const element = document.getElementById(section)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            const icon = document.getElementById('menuIcon')
+
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'block'
+                icon.classList.remove('fa-bars')
+                icon.classList.add('fa-xmark')
+            } else {
+                menu.style.display = 'none'
+                icon.classList.add('fa-bars')
+                icon.classList.remove('fa-xmark')
+            }
+        }
+
+        // Abrir modal de cotação
+        function abrirModalMatricula() {
+            document.getElementById('modalMatricula').classList.remove('hidden')
+            document.getElementById('modalMatricula').classList.add('flex')
+        }
+
+        function fecharModalMatricula() {
+            const modal = document.getElementById('modalMatricula')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        // Finalizar solicitação
+        function finalizarMatricula(e) {
+            e.preventDefault()
+            fecharModalMatricula()
+
+            const nome = document.getElementById('modalNome').value
+            setTimeout(() => {
+                alert(`🎉 Obrigado, ${nome.split(' ')[0]}!\n\nRecebemos sua solicitação de cotação.\n\nNossa equipe entrará em contato em até 24 horas.`)
+                document.getElementById('matriculaForm').reset()
+            }, 800)
+        }
+
+        // Escolher pacote
+        function escolherPlano(plano) {
+            const nomes = ['Econômico', 'Prime', 'Luxury']
+            alert(`✅ Pacote ${nomes[plano - 1]} selecionado!\n\nVocê será redirecionado ao WhatsApp para finalizar a reserva.`)
+            setTimeout(() => {
+                window.open('https://wa.me/5511999999999?text=Olá! Quero o pacote ' + nomes[plano - 1] + ' da VoyagePro.', '_blank')
+            }, 1200)
+        }
+
+        // Enviar formulário de contato
+        function enviarFormulario(e) {
+            e.preventDefault()
+            alert('✅ Mensagem enviada com sucesso!\n\nNossa equipe enviará uma proposta personalizada em até 24 horas. Obrigado por escolher VoyagePro!')
+            e.target.reset()
+        }
+
+        // Inicialização completa
+        window.onload = function () {
+            // Scroll progress
+            window.addEventListener('scroll', updateScrollProgress)
+
+            console.log('%c✅ VoyagePro carregado com sucesso!', 'color:#1e90ff; font-size:13px; font-weight:bold')
+            console.log('Equipe VoyagePro • Preparado para sua próxima viagem')
+
+            // Animações leves nos cards
+            const cards = document.querySelectorAll('.card-hover')
+            cards.forEach((card, i) => {
+                card.style.opacity = '0'
+                card.style.transform = 'translateY(30px)'
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+                    card.style.transitionDelay = (i * 80) + 'ms'
+                    card.style.opacity = '1'
+                    card.style.transform = 'translateY(0)'
+                }, 400)
+            })
+
+            console.log('🚀 Site pronto para oferecer experiências de viagem.')
+        }
+    </script>
+
+    <style>
+        .bg-\[\#1e90ff\] {
+            --tw-bg-opacity: 1;
+            background-color: #ff3d00;
+        }
+
+        .text-\[\#1e90ff\] {
+            --tw-text-opacity: 1;
+            color: #ff3d00;
+        }
+
+        .border-\[\#1e90ff\] {
+            --tw-border-opacity: 1;
+            border-color: #ff3d00;
+        }
+
+        .shadow-\[\#1e90ff\] {
+            --tw-shadow-color: #ff3d00;
+            box-shadow: 0 10px 15px -3px rgba(255, 61, 0, 0.25), 0 4px 6px -2px rgba(255, 61, 0, 0.12);
+        }
+
+
+
+
+/* ======================================================
+   RESPONSIVIDADE
+====================================================== */
+
+/* NOTEBOOK / TABLET */
+@media (max-width: 1200px) {
+
+    h1 {
+        word-break: break-word;
+    }
+
+    .hero-bg h1 {
+        font-size: 4rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .hero-bg p {
+        font-size: 1rem !important;
+    }
+
+    .max-w-screen-2xl {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .grid-cols-2.md\:grid-cols-3.lg\:grid-cols-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+
+    .hero-bg {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 8rem;
+        padding-bottom: 6rem;
+    }
+
+    .hero-bg h1 {
+        font-size: 3.2rem !important;
+    }
+
+    .hero-bg p {
+        max-width: 100% !important;
+    }
+
+    .text-5xl {
+        font-size: 2.5rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .text-6xl {
+        font-size: 3rem !important;
+    }
+
+    .text-7xl {
+        font-size: 4rem !important;
+    }
+
+    .grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .lg\:col-span-7,
+    .lg\:col-span-5,
+    .lg\:col-span-2 {
+        grid-column: span 1 / span 1 !important;
+    }
+
+    .flex.justify-between.items-end {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .hidden.xl\:flex {
+        display: none !important;
+    }
+
+    .mt-12.grid.grid-cols-3 {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    form .grid.grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .flex.items-center.gap-4 {
+        flex-wrap: wrap;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .px-6,
+    .md\:px-12 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .py-24 {
+        padding-top: 5rem !important;
+        padding-bottom: 5rem !important;
+    }
+
+    .py-20 {
+        padding-top: 4rem !important;
+        padding-bottom: 4rem !important;
+    }
+
+    .hero-bg h1 {
+        font-size: 2.4rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .hero-bg p {
+        font-size: 1rem !important;
+    }
+
+    .text-5xl {
+        font-size: 2rem !important;
+    }
+
+    .text-4xl {
+        font-size: 1.7rem !important;
+    }
+
+    .text-3xl {
+        font-size: 1.4rem !important;
+    }
+
+    .text-2xl {
+        font-size: 1.2rem !important;
+    }
+
+    .text-xl {
+        font-size: 1rem !important;
+    }
+
+    .text-7xl {
+        font-size: 2.7rem !important;
+    }
+
+    .text-6xl {
+        font-size: 2.3rem !important;
+    }
+
+    .rounded-3xl {
+        border-radius: 1.4rem !important;
+    }
+
+    .p-8 {
+        padding: 1.5rem !important;
+    }
+
+    .p-6 {
+        padding: 1.2rem !important;
+    }
+
+    .gap-16 {
+        gap: 3rem !important;
+    }
+
+    .gap-12 {
+        gap: 2rem !important;
+    }
+
+    .gap-8 {
+        gap: 1.5rem !important;
+    }
+
+    .hero-bg .flex.flex-wrap.gap-4 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-bg .flex.flex-wrap.gap-4 button,
+    .hero-bg .flex.flex-wrap.gap-4 a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .w-64,
+    .h-64 {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .aspect-\[4\/5\] {
+        aspect-ratio: 4 / 5;
+    }
+
+    .grid.grid-cols-3.gap-4 {
+        grid-template-columns: 1fr !important;
+    }
+
+    footer .grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .col-span-2 {
+        grid-column: span 1 / span 1 !important;
+    }
+
+    .flex.justify-center.gap-8.mt-12 {
+        gap: 2rem !important;
+    }
+
+    #mobileMenu {
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* MODAL */
+    #modalMatricula .max-w-xl {
+        max-width: 100%;
+        margin: 1rem;
+    }
+
+    #modalMatricula .px-10 {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+
+    #modalMatricula .flex.gap-4 {
+        flex-direction: column;
+    }
+
+    /* BOTÕES */
+    button,
+    a {
+        min-height: 52px;
+    }
+
+    /* IMAGENS */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+
+
+/* ======================================================
+   HEADER RESPONSIVO CORRIGIDO
+====================================================== */
+
+/* TABLET */
+@media (max-width: 1024px) {
+
+    nav .px-6.py-5 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        gap: 1rem;
+    }
+
+    nav .logo-font {
+        font-size: 2rem !important;
+    }
+
+    nav .flex.items-center.gap-4 {
+        gap: .7rem !important;
+    }
+
+    nav button,
+    nav a {
+        white-space: nowrap;
+    }
+
+    nav .bg-green-500 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    nav .bg-\[\#1e90ff\] {
+        padding-left: 1.2rem !important;
+        padding-right: 1.2rem !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    nav .px-6.py-5 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* HEADER */
+    nav .max-w-screen-2xl>div {
+        align-items: center;
+    }
+
+    /* LOGO */
+    nav .logo-font {
+        font-size: 1.5rem !important;
+        line-height: 1 !important;
+    }
+
+    nav .text-xs.tracking-\[2px\] {
+        display: none;
+    }
+
+    nav .w-10.h-10 {
+        width: 2.7rem !important;
+        height: 2.7rem !important;
+        font-size: 1.5rem !important;
+    }
+
+    /* BOTÕES DIREITA */
+    nav .flex.items-center.gap-4 {
+        gap: .5rem !important;
+    }
+
+    /* WHATSAPP */
+    nav a[href*="wa.me"] {
+        padding: .7rem .8rem !important;
+        border-radius: 1rem !important;
+    }
+
+    nav a[href*="wa.me"] i {
+        font-size: 1.2rem !important;
+    }
+
+    /* ESCONDE TEXTO DO WHATSAPP */
+    nav a[href*="wa.me"] span {
+        display: none !important;
+    }
+
+    /* BOTÃO RESERVA */
+    nav button.bg-\[\#1e90ff\] {
+        padding: .8rem 1rem !important;
+        font-size: .75rem !important;
+        border-radius: 1rem !important;
+        gap: .4rem !important;
+    }
+
+    nav button.bg-\[\#1e90ff\] i {
+        font-size: .9rem !important;
+    }
+
+    /* MENU ICON */
+    #menuIcon {
+        font-size: 1.5rem !important;
+    }
+
+    /* MENU MOBILE */
+    #mobileMenu {
+        padding: 1.5rem 1rem !important;
+    }
+
+    #mobileMenu .flex.flex-col {
+        gap: 1.2rem !important;
+    }
+
+    #mobileMenu a {
+        font-size: 1rem !important;
+    }
+
+    #mobileMenu button {
+        font-size: 1rem !important;
+        padding: 1rem !important;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+    nav .logo-font {
+        font-size: 1.2rem !important;
+    }
+
+    nav .w-10.h-10 {
+        width: 2.3rem !important;
+        height: 2.3rem !important;
+    }
+
+    /* ESCONDE BOTÃO RESERVA */
+    nav button.bg-\[\#1e90ff\] {
+        display: none !important;
+    }
+
+    /* WHATSAPP MAIS COMPACTO */
+    nav a[href*="wa.me"] {
+        padding: .65rem .7rem !important;
+    }
+
+    /* MENU */
+    #menuIcon {
+        font-size: 1.4rem !important;
+    }
+}
+
+
+
+
+
+
+
+    </style>
+
+</html>

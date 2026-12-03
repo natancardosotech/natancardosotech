@@ -1,0 +1,1762 @@
+/* SUMÁRIO DO MEU CSS */
+
+
+/* RESET / VARIÁVEIS / BASE */
+/* HEADER */
+/* MENU */
+/* HERO */
+/* BOTÕES */
+/* CARDS */
+/* PORTFOLIO */
+/* CONTATOS */
+/* FOOTER */
+/* ANIMAÇÕES */
+/* RESPONSIVIDADE */
+
+.cards2 {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow: hidden;
+    margin-top: 20px;
+    margin-bottom: 58px;
+    padding-left: 248px;
+    padding-top: 20px;
+    margin: 55px auto;
+}
+
+/* =========================================================
+   RESET / VARIÁVEIS / BASE
+========================================================= */
+
+:root{
+  --bg: #0b132b;
+  --text: #ffffff;
+  --muted: #aaa;
+
+  --accent-cyan: #00f7ff;
+  --accent-neon: #8cff00;
+
+  --btn-gradient: linear-gradient(135deg,#ff00bc,#ff3c00);
+  --card-grad: linear-gradient(
+    rgb(53, 33, 74),
+    rgba(128, 103, 153, 0.57),
+    rgb(54, 33, 77)
+  );
+
+  --glass-1: rgba(255,255,255,0.06);
+  --glass-2: rgba(0,0,0,0.3);
+
+  --font-main: Arial, system-ui, sans-serif;
+  --base-font-size: 20px;
+}
+
+
+
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  font-family: var(--font-main);
+  font-size: var(--base-font-size);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body{
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  width: 100%;
+  margin: 0;
+}
+
+a{
+  text-decoration: none;
+}
+
+li{
+  list-style: none;
+}
+
+ul{
+  list-style: 10px circle;
+  padding-left: 20px;
+  cursor: pointer;
+  transform: translateY(-2px);
+  transition: transform 0.2s;
+}
+
+/* REDUZIR MOVIMENTO */
+@media (prefers-reduced-motion: reduce){
+  *{
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   ELEMENTOS GERAIS
+========================================================= */
+
+.caixa-imagem{
+  position: fixed;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.transparent{
+  height: 538px;
+  width: 57%;
+  margin-left: 351px;
+  margin-top: -538px;
+  border-radius: 5px;
+  background: rgb(0 0 0 / 30%);
+}
+
+.slogan{
+  margin-bottom: 22px;
+}
+
+.authorship{
+  margin-top: 18px;
+}
+
+.w{
+  width: 180px;
+  text-align: center;
+  transition: 0.4s ease;
+}
+
+/* =========================================================
+   HEADER / MENU
+========================================================= */
+
+header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 50px;
+
+  color: white;
+
+  backdrop-filter: blur(6px);
+  background: linear-gradient(
+    180deg,
+    rgb(162 141 165 / 60%),
+    rgb(36 30 71)
+  );
+
+  position: sticky;
+  top: 0;
+  z-index: 40;
+
+  border-bottom: 1px solid rgb(255 255 255 / 4%);
+}
+
+nav a{
+  margin: 0 10px;
+}
+
+.nav-container{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* LINKS MENU */
+
+.link-menu{
+  color: white;
+  font-size: 25px;
+
+  cursor: pointer;
+
+  padding: 12px 24px;
+  border-radius: 28px;
+
+  opacity: 0.8;
+
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 6px 12px;
+  transform: translateY(-2px);
+
+  transition: 0.3s;
+}
+
+.link-menu:hover{
+  background: var(--accent-cyan);
+  color: black;
+
+  box-shadow: rgb(4, 255, 192) 0px 6px 12px;
+}
+
+/* SUBMENU */
+
+.submenu{
+  display: none;
+  position: absolute;
+
+  margin-top: 14px;
+  padding: 10px;
+ white-space: nowrap;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    180deg,
+    rgb(31 26 31),
+    rgb(46 40 72)
+  );
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 25px rgb(0 0 0 / 72%);
+
+  transition: all 0.25s ease;
+}
+
+.submenu.ativo{
+  display: block;
+}
+
+.submenu a:hover{
+  color: rgba(7, 4, 4, 0.785);
+
+  border-radius: 6px;
+
+  background-color: var(--accent-neon);
+
+  box-shadow: 0 2px 10px rgb(106, 255, 0);
+}
+
+.options{
+  display: block;
+  width: 91%;
+
+  color: white;
+  font-size: 21px;
+
+  padding: 14px 18px;
+  border-radius: 14px;
+
+  cursor: pointer;
+  opacity: 0.9;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.options:hover{
+  background: var(--accent-neon);
+  color: black;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 10px var(--accent-neon),
+    0 0 20px var(--accent-neon);
+}
+
+.disponivel{
+  background: var(--accent-neon);
+  color: black;
+
+  box-shadow:
+    0 0 10px var(--accent-neon),
+    0 0 20px var(--accent-neon);
+}
+
+
+/* =========================================================
+   MENU HAMBURGUER
+========================================================= */
+
+.menu-toggle{
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.menu-toggle span{
+  width: 30px;
+  height: 3px;
+
+  background: white;
+
+  border-radius: 5px;
+
+  transition: 0.4s ease;
+}
+
+/* ANIMAÇÃO */
+
+.menu-toggle.active span:nth-child(1){
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2){
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3){
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+  background-image: url("img/imagens/responsividade.jpeg");
+  background-size: cover;
+
+  min-height: 100vh;
+  height: 90vh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 50px;
+
+  margin-top: -29px;
+}
+
+.hero-text h1{
+  font-size: 40px;
+  margin-top: 23px;
+}
+
+/* PERFIL */
+
+.perfil{
+  display: flex;
+  flex-direction: column;
+  gap: 128px;
+}
+
+.avatar {
+    width: 190px;
+    margin-top: -54px;
+    margin-bottom: -92px;
+    border-radius: 195px;
+    border: 0px solid rgba(255, 255, 255, 0.89);
+    cursor: pointer;
+    transition: transform 0.3s;
+    margin-left: 22px;
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.btn,
+.btn1,
+.luz,
+.luz1{
+  position: relative;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+}
+
+/* REFLEXO */
+
+.btn::before,
+.btn1::before,
+.luz::before,
+.luz1::before{
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.5),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+}
+
+.btn:hover::before,
+.btn1:hover::before,
+.luz:hover::before,
+.luz1:hover::before{
+  animation: reflexo 0.9s ease;
+}
+
+@keyframes reflexo{
+  0%{
+    left: -120%;
+  }
+
+  100%{
+    left: 150%;
+  }
+}
+
+/* BTN */
+
+.btn{
+  border: none;
+
+  color: white;
+  font-size: 25px;
+
+  padding: 12px 24px;
+
+  border-radius: 28px;
+
+  opacity: 0.8;
+
+  background: linear-gradient(
+    to right,
+    rgb(252, 37, 37),
+    rgb(106, 17, 203)
+  );
+
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 6px 12px;
+
+  transform: translateY(-2px);
+
+  transition: opacity 0.3s;
+}
+
+.btn:hover{
+  background: var(--accent-cyan);
+  color: black;
+}
+
+/* BTN1 */
+
+
+element.style {
+}
+.btn1 {
+    border: none;
+    color: #ffffff;
+    font-size: 25px;
+    padding: 11px 48px;
+    margin-top: 17px;
+    margin-right: 439px;
+    border-radius: 0px;
+    opacity: 0.8;
+    background: linear-gradient( to right, #0b132b, #00f7ff );
+    /* box-shadow: rgb(255 99 99) 0px 6px 12px; */
+    transform: translateY(-2px);
+    transition: opacity 0.3s;
+    color: #fff;
+    /* font-size: 19px; */
+    font-weight: 100;
+    border-radius: 50px;
+    /* background: linear-gradient(135deg, #ff00bc, #ff3c00); */
+    box-shadow: 0 -2px 61px #00f7ffc7;
+    transition: all 0.3s ease;
+}
+
+.btn1:hover{
+  background: var(--accent-cyan);
+  color: black;
+}
+
+/* LUZ */
+
+.luz{
+  margin-top: 3px;
+  padding: 15px 30px;
+
+  border: 2px solid var(--accent-neon);
+
+  background: #91919145;
+  color: white;
+
+  border-radius: 96px;
+
+  font-size: 21px;
+}
+
+.luz1{
+  margin-top: 3px;
+  padding: 15px 30px;
+
+  background: #91919145;
+  color: white;
+
+  border-radius: 96px;
+
+  font-size: 21px;
+}
+
+.luz1:hover,
+button:hover{
+  background: var(--accent-neon);
+  color: black;
+
+  box-shadow: 0 0 20px var(--accent-neon);
+}
+
+/* FIXO */
+
+.btn-certificados {
+    position: fixed;
+    bottom: 21px;
+    left: 54px;
+    z-index: 9999;
+    padding: 14px 30px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 600;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff00bc, #ff3c00);
+    box-shadow: 0 -2px 25px rgb(255 0 0);
+    transition: all 0.3s ease;
+}
+
+.btn-certificados:hover{
+  transform: translateY(-3px) scale(1.05);
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.services,
+.portfolio,
+.testimonials,
+.cta{
+  padding: 50px;
+  text-align: center;
+}
+
+.services{
+  background: linear-gradient(
+    to right,
+    rgba(185, 185, 185, 0.89),
+    rgba(255, 255, 255, 0.734)
+  );
+}
+
+.services-1{
+  background: var(--card-grad);
+  height: 639px;
+}
+
+.portfolio{
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    to right,
+    rgba(146, 145, 145, 0.89),
+    rgba(147, 193, 183, 0.2)
+  );
+
+  border: 1px solid #62ff0053;
+}
+
+.Performance{
+  background:
+    linear-gradient(
+      to right,
+      rgb(21 17 33 / 89%),
+      rgba(125, 91, 142, 0.41),
+      rgba(83, 62, 96, 0.489),
+      rgba(93, 68, 105, 0.41),
+      rgb(25 21 36)
+    )
+    center center;
+}
+
+footer{
+  text-align: center;
+  padding: 20px;
+}
+
+/* =========================================================
+   TITULOS
+========================================================= */
+
+h2.services-title{
+  font-size: 30px;
+  margin-bottom: 20px;
+
+  background-color: #4f5052;
+  border: 3px solid #feff006e;
+}
+
+.sites{
+  margin-top: 20px;
+  margin-bottom: 41px;
+
+  font-size: 30px;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.cards1,
+.cards3,
+.cards4{
+  display: flex;
+  gap: 20px;
+
+  margin-top: 20px;
+
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+.cards1 {
+  display: flex;
+  flex-direction: column; /* deixa um em cima do outro */
+  gap: 20px;
+background-color: #000000;
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.cards1 {
+  width: 17%; /* ou 50%, 40%, etc */
+}
+
+.cards2,
+.roxo{
+  display: flex;
+  gap: 80px;
+flex-wrap: wrap;
+  transition: transform 0.5s ease;
+
+  width: max-content;
+}
+
+.roxo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 19px;
+    padding: 0px;
+    width: 100%;
+    /* max-width: 1000px; */
+    margin: 0 auto;
+    box-sizing: border-box;
+    margin-left: -126px;
+}
+
+.cards2 {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow: hidden;
+    margin-top: 20px;
+    margin-bottom: 58px;
+    padding-left: 148px;
+    padding-top: 20px;
+    margin: 55px auto;
+}
+
+
+
+.cards2 {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.roxo{
+  padding-left: 275px;
+}
+
+/* CARD BASE */
+
+.card-a,
+.card-b{
+  width: 200px;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  background: var(--card-grad);
+}
+
+.card-a{
+  border-radius: 13px;
+}
+
+.card-a:hover{
+  transform: scale(1.05);
+}
+
+.card3-c{
+    width: 600px;
+    height: 125px;
+    padding: 39px;
+    border-radius: 10px;
+    background: var(--card-grad);
+}
+
+/* CARD SKILLS */
+
+.card{
+  width: 180px;
+
+  text-align: center;
+
+  margin-left: 25px;
+  padding: 20px;
+
+  cursor: pointer;
+
+  border-radius: 15px;
+  border: 2px solid var(--accent-neon);
+
+  background: rgba(0, 0, 0, 0.3);
+
+  transition: 0.3s;
+}
+
+.card:hover{
+  transform: translateY(-8px) scale(1.05);
+
+  box-shadow: 0 0 20px var(--accent-neon);
+}
+
+.card img{
+  width: 60px;
+  margin-bottom: 10px;
+}
+
+.card h3{
+  margin: 10px 0 5px;
+}
+
+.card p{
+  font-size: 16px;
+}
+
+/* PORTFOLIO */
+
+
+/* === SÓ O LEVANTAMENTO FORTE === */
+
+.cardportfolio:hover{
+  transform: translateY(-10px) scale(1.05);
+
+  box-shadow: 0 0 20px var(--accent-neon);
+}
+
+
+.cardportfolio {
+    margin-left: 25px;
+    border: 2px solid #8cff00;
+    border-radius: 15px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    width: 185px;
+    text-align: center;
+    transition: 0.4s ease;
+    height: 220px;
+    flex: 0 0 auto; /* 🔥 impede quebrar/empilhar */
+}
+
+
+
+.cardportfolio:hover {
+  margin-top: -10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.skills{
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.skills h1{
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.grid{
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+
+  max-width: 800px;
+  margin: auto;
+}
+
+.desc{
+  margin-top: 30px;
+
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   CONTATOS
+========================================================= */
+
+.contatos{
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.contatos h2{
+  font-size: 40px;
+  margin-bottom: 60px;
+}
+
+.container-contatos{
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+
+  flex-wrap: wrap;
+}
+
+.contact{
+  width: 180px;
+  text-align: center;
+
+  transition: 0.4s ease;
+}
+
+.contact:hover{
+  transform: translateY(-10px);
+}
+
+.contact h3{
+  margin: 10px 0 5px;
+}
+
+.contact p{
+  color: #aaa;
+}
+
+.contact:hover .icon{
+  background: #f2e4ffa6;
+
+  color: white;
+
+  box-shadow: 0 0 20px #ff488ecd;
+}
+
+/* ICON */
+
+.icon{
+  width: 80px;
+  height: 80px;
+
+  margin: 0 auto 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,0.05);
+
+  font-size: 30px;
+  color: #8b5cf6;
+
+  transition: 0.4s;
+}
+
+.card:hover .icon{
+  background: #8b5cf6;
+
+  color: white;
+
+  box-shadow: 0 0 20px #8b5cf6;
+}
+
+/* =========================================================
+   IMAGENS
+========================================================= */
+
+.circulo-imagem{
+  width: 140px;
+  height: 130px;
+
+  border-radius: 79px;
+}
+
+
+
+/* =========================================================
+   REDES
+========================================================= */
+
+.redes-sociais{
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+
+  margin-top: 20px;
+}
+
+/* =========================================================
+   NEON
+========================================================= */
+
+.neon{
+  border: 2px solid;
+
+  animation: neonColors 3s infinite linear;
+
+  box-shadow:
+    0 0 10px cyan,
+    0 0 20px magenta,
+    0 0 30px lime;
+}
+
+.neon2{
+  border: 4px solid;
+  border-color: rgb(0, 255, 208);
+
+  animation: infinite linear;
+
+  box-shadow: 0 0 10px rgb(0, 255, 208);
+}
+
+
+/* =========================================================
+   A borda de Neon da imagem do perfil
+========================================================= */
+
+.neon3 { 
+    animation: infinite linear;
+    box-shadow: 0 0 10px #07d864, 0 0 20px rgb(86, 91, 214), 0 0 30px rgb(255 255 255);
+}
+
+@keyframes neonColors{
+  0%{
+    border-color: rgb(255, 119, 99);
+    box-shadow: 0 0 10px rgb(255, 119, 99);
+  }
+
+  33%{
+    border-color: rgb(166, 255, 0);
+    box-shadow: 0 0 10px rgb(166, 255, 0);
+  }
+
+  66%{
+    border-color: rgb(0, 255, 213);
+    box-shadow: 0 0 10px cyan;
+  }
+
+  100%{
+    border-color: rgb(255, 0, 204);
+    box-shadow: 0 0 10px magenta;
+  }
+}
+
+/* =========================================================
+   SETAS
+========================================================= */
+
+.seta-direita,
+.seta-esquerda{
+  position: absolute;
+  top: 50%;
+
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  color: white;
+  font-size: 26px;
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(10px);
+
+  transform: translateY(-50%);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.seta-direita{
+  right: 30px;
+}
+
+.seta-esquerda{
+  left: 30px;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.b{
+  border: none;
+
+  color: white;
+  font-size: 25px;
+
+  padding: 12px 24px;
+
+  border-radius: 28px;
+
+  opacity: 0.8;
+
+  cursor: pointer;
+
+  background: linear-gradient(
+    to right,
+    rgb(0 0 0 / 24%),
+    rgb(0 0 0 / 26%)
+  );
+
+  box-shadow: rgba(0, 0, 0, 0.3) 0px 6px 12px;
+
+  transform: translateY(-2px);
+
+  transition: opacity 0.3s;
+}
+
+.explore{
+  color: #fff;
+    font-size: 23px;
+}
+
+
+#portfolio{
+  scroll-margin-top: 247px;
+}
+
+
+
+
+
+
+
+
+/* =======================
+   AVISO LINKS
+======================= */
+
+.mensagem-site{
+
+  position: fixed;
+
+  left: 50%;
+  bottom: 30px;
+
+  transform:
+  translateX(-50%)
+  translateY(30px);
+
+  background: rgba(15,15,15,.95);
+
+  color: white;
+
+  padding: 14px 24px;
+
+  border-radius: 14px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  border: 1px solid #00f7ff;
+
+  box-shadow:
+  0 0 15px #00f7ff40,
+  0 0 30px #00f7ff20;
+
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+
+  transition: .35s ease;
+
+  z-index: 999999;
+}
+
+.mensagem-site.ativo{
+
+  opacity: 1;
+
+  transform:
+  translateX(-50%)
+  translateY(0);
+
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+/* ===== 1200PX ===== */
+
+
+@media (max-width: 1200px){
+
+  header{
+    padding: 20px 30px;
+  }
+
+  .hero{
+    padding: 50px 30px;
+  }
+
+  .transparent{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cards2,
+  .roxo{
+    gap: 30px;
+  }
+
+  .roxo{
+    justify-content: center;
+    padding-left: 10;
+  }
+
+  .link-menu{
+    font-size: 21px;
+    padding: 10px 18px;
+  }
+
+  .cards1{
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   992PX
+========================================================= */
+
+@media (max-width: 992px){
+
+  .services-1{
+    height: auto;
+    padding-bottom: 60px;
+  }
+
+  .transparent{
+    width: 92%;
+    max-width: 700px;
+
+    height: auto;
+
+    margin: 30px auto;
+
+    padding: 20px;
+  }
+
+  .hero{
+    padding: 60px 25px;
+  }
+
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cards2{
+    padding-left: 0;
+  }
+
+  .btn
+  {
+   
+
+    margin: 0 auto;
+
+      width: 70%;
+    max-width: 10px;
+  }
+
+  .btn-certificados{
+    left: 20px;
+
+    padding: 12px 22px;
+
+    font-size: 17px;
+    width: auto;
+  }
+
+  .cards1{
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   768PX - MOBILE
+========================================================= */
+
+@media (max-width: 768px){
+
+  /* =========================
+     HEADER
+  ========================= */
+
+  header{
+
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 20px;
+
+    text-align: left;
+  }
+
+  /* =========================
+     MENU HAMBURGUER
+  ========================= */
+
+  .menu-toggle{
+
+    display: flex;
+
+    position: absolute;
+
+    top: 22px;
+    right: 20px;
+  }
+
+  /* =========================
+     MENU MOBILE
+  ========================= */
+
+  .nav-container{
+
+    position: fixed;
+
+    top: 0;
+    right: -100%;
+
+    width: 85%;
+    max-width: 340px;
+
+    height: 100vh;
+
+    padding: 100px 20px 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 14px;
+
+    overflow-y: auto;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(17,17,30,0.98),
+        rgba(22,22,45,0.98)
+      );
+
+    backdrop-filter: blur(14px);
+
+    transition: right 0.4s ease;
+
+    z-index: 1000;
+  }
+
+  .nav-container.active{
+    right: 0;
+  }
+
+  body.menu-open{
+    overflow: hidden;
+  }
+
+  .nav-container li{
+    width: 100%;
+    margin: 0;
+  }
+
+  /* =========================
+     LINKS MENU
+  ========================= */
+
+  .link-menu{
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 18px;
+
+    border-radius: 14px;
+
+    font-size: 18px;
+
+    background: rgba(255,255,255,0.04);
+
+    border: 1px solid rgba(255,255,255,0.05);
+
+    color: white;
+  }
+
+  /* =========================
+     SUBMENU
+  ========================= */
+
+  .submenu{
+
+    display: none;
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 10px;
+
+    border-radius: 14px;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(31,26,31,0.97),
+        rgba(46,40,72,0.97)
+      );
+
+    border: 1px solid rgba(255,255,255,0.06);
+
+    box-shadow:
+      0 10px 25px rgba(0,0,0,0.45);
+
+    animation: submenuFade .25s ease;
+  }
+
+  .submenu.ativo{
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  /* =========================
+     ITENS SUBMENU
+  ========================= */
+
+  .options{
+
+    width: 100%;
+
+    display: block;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    background: rgba(255,255,255,0.03);
+
+    color: white;
+
+    transition: 0.3s ease;
+  }
+
+  .options:hover{
+
+    background: var(--accent-neon);
+
+    color: black;
+
+    transform: translateX(4px);
+  }
+
+  /* =========================
+     HERO
+  ========================= */
+
+  .hero{
+
+    min-height: auto;
+
+    height: auto;
+
+    padding: 120px 20px 80px;
+
+    text-align: center;
+  }
+
+  .hero-text h1{
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 768px) {
+    .avatar {
+        margin: 67px auto -72px;
+        width: 160px;
+    }
+}
+
+  /* =========================
+     BOTÕES
+  ========================= */
+
+  .btn,
+  .btn1,
+  .luz,
+  .luz1{
+
+    width: 100%;
+    max-width: 300px;
+
+    margin: 12px auto;
+  }
+
+  .btn-certificados{
+
+    position: static;
+
+    display: block;
+
+    margin: 40px auto;
+  }
+
+  /* =========================
+     CARDS
+  ========================= */
+
+  .cards1,
+  .cards3,
+  .cards4{
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+  }
+
+  .cards1{
+    width: 100%;
+  }
+
+.cards2{
+
+  display: flex;
+
+  flex-wrap: nowrap;
+
+  gap: 20px;
+
+  overflow: visible;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  padding: 0;
+
+  box-sizing: border-box;
+}
+  .roxo {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        padding-left: 0;
+        margin-left: 3px;
+    }
+
+  .card-a,
+    .cards2,
+  .circulo-imagem,
+
+  .grid
+  .card,
+  .card-b,
+  .card3-c,
+  .cardportfolio{
+
+    width: 90%;
+    max-width: 320px;
+  }
+
+ .cardportfolio{
+
+  flex: 0 0 100%;
+
+  max-width: 260px;
+
+  margin: 0 auto;
+}
+
+
+
+  /* =========================
+     GRID
+  ========================= */
+
+  .grid{
+
+    grid-template-columns:
+      repeat(auto-fit, minmax(140px, 1fr));
+
+    gap: 18px;
+  }
+
+  /* =========================
+     IMAGENS
+  ========================= */
+
+  .circulo-imagem{
+
+    width: 160px;
+    height: 150px;
+
+    margin: 0 auto;
+  }
+
+  /* =========================
+     REDES
+  ========================= */
+
+  .redes-sociais{
+
+    flex-wrap: wrap;
+
+    gap: 25px;
+  }
+
+  /* =========================
+     EXTRA
+  ========================= */
+
+  .transparent{
+
+    width: 95%;
+
+    margin: 20px auto;
+
+    padding: 20px;
+  }
+
+  /* ======================================================
+   MENU MOBILE
+====================================================== */
+
+@media (max-width: 768px){
+
+  #nav-menu{
+    overflow: hidden;
+    max-height: 0;
+    transition: 0.4s ease;
+  }
+
+  #nav-menu.active{
+    max-height: 100vh;
+  }
+
+}
+
+.portfolio{
+
+  padding-left: 70px;
+  padding-right: 70px;
+}
+
+}
+
+
+/* =========================================================
+   480PX
+========================================================= */
+
+@media (max-width: 480px){
+
+  .hero-text h1{
+    font-size: 28px;
+  }
+
+  .services,
+  .portfolio,
+  .testimonials,
+  .cta{
+    padding: 40px 15px;
+  }
+
+  .grid{
+    grid-template-columns: 1fr;
+  }
+
+  .transparent{
+    width: 100%;
+    padding: 15px;
+  }
+
+  .btn,
+  .btn1,
+  .luz,
+  .luz1{
+
+    max-width: 280px;
+  }
+
+  .services-1{
+    padding-bottom: 40px;
+  }
+
+  .roxo{
+    flex-direction: column;
+  }
+
+  .card-a,
+    .cards2,
+  .circulo-imagem,
+
+  .grid,
+  .card,
+  .card3-c,
+  .cardportfolio{
+
+    width: 100%;
+    align-items: center;
+
+    max-width: 250px;
+  }
+
+  .card-b{
+            width: 100%;
+        max-width: 287px;
+    }
+  }
+
+
+
+/* =========================================================
+   320PX
+========================================================= */
+
+@media (max-width: 320px){
+
+  .services{
+    padding: 30px 10px;
+  }
+
+  .cards1{
+    padding: 10px;
+    align-items: center;
+  }
+
+  .card-a,
+  .grid,
+  .cards2,
+  .circulo-imagem,
+  .card
+  .card3-c,
+  .cardportfolio{
+
+    width: 95%;
+        align-items: center;
+        max-width: 246px;
+        align-items: center;
+        padding-right: 10px;
+        padding-left: 12px;
+        padding-top: 16px;
+  }
+
+  .hero-text h1{
+    font-size: 24px;
+  }
+  .card-b{
+            width: 100%;
+        max-width: 287px;
+    }
+
+
+}
+
+
+/* =========================================================
+   ANIMAÇÃO SUBMENU
+========================================================= */
+
+@keyframes submenuFade{
+
+  from{
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}

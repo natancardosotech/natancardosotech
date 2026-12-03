@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificados</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    /* 🔥 CORREÇÃO GLOBAL */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 80px 10%;
+      background: linear-gradient(135deg, #0f172a, #050b25);
+      color: #fff;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      margin: 0;
+      min-height: 100dvh;
+    }
+
+    .certificados::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #22c55e33, transparent);
+      top: -100px;
+      left: -100px;
+      filter: blur(80px);
+    }
+
+    .certificados::after {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #3b82f633, transparent);
+      bottom: -100px;
+      right: -100px;
+      filter: blur(80px);
+    }
+
+    .certificados h2 {
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* CARROSSEL */
+    .carrossel {
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s ease;
+    }
+
+    /* CARDS */
+    .card {
+      flex: 0 0 calc((100% - 48px) / 3);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .info {
+      padding: 20px;
+    }
+
+    .info h3 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      color: #22c55e;
+    }
+
+    .info p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* SETAS */
+    .seta-direita,
+    .seta-esquerda {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 26px;
+      cursor: pointer;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .seta-direita {
+      right: 30px;
+    }
+
+    .seta-esquerda {
+      left: 30px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 992px) {
+      .card {
+        flex: 0 0 calc((100% - 24px) / 2);
+      }
+
+      .certificados h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 60px 5%;
+      }
+
+      .card {
+        flex: 0 0 100%;
+      }
+
+      .certificados h2 {
+        font-size: 1.6rem;
+      }
+
+      .seta-direita,
+      .seta-esquerda {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="certificados">
+    <h2>Meus Certificados do Dev Club</h2>
+
+    <div class="carrossel">
+      <div class="track">
+
+
+        <div class="card">
+          <img src="img/imagens/certificado-javascript.jpg">
+          <div class="info">
+            <h3>JavaScript
+            </h3>
+            <p>Desenvolvimento de aplicações web interativas</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-node.jpg">
+          <div class="info">
+            <h3>Node</h3>
+            <p>Desenvolvimento de aplicações back-end</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-react.png">
+          <div class="info">
+            <h3>React</h3>
+            <p>Desenvolvimento de interfaces de usuário</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-typescript.jpg">
+          <div class="info">
+            <h3>TypeScript</h3>
+            <p>Desenvolvimento de aplicações com tipagem estática</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-github.jpeg">
+          <div class="info">
+            <h3>Git & GitHub</h3>
+            <p>Versionamento e colaboração</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-cssavançado.jpg">
+          <div class="info">
+            <h3>CSS Avançado</h3>
+            <p>Conclusão do curso de CSS Avançado e Responsividade</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-html.jpeg">
+          <div class="info">
+            <h3>HTML</h3>
+            <p>Conclusão do curso de HTML</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="img/imagens/certificado-css.jpeg">
+          <div class="info">
+            <h3>CSS</h3>
+            <p>Conclusão do curso de CSS básico</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="seta-esquerda">➤</button>
+    <button class="seta-direita">➤</button>
+
+  </section>
+
+  <script>
+    let index = 0;
+
+    const track = document.querySelector('.track');
+    const cards = document.querySelectorAll('.card');
+
+    const btnDir = document.querySelector('.seta-direita');
+    const btnEsq = document.querySelector('.seta-esquerda');
+
+    function getPorTela() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 992) return 2;
+      return 3;
+    }
+
+    function atualizar() {
+
+      const porTela = getPorTela();
+      const total = cards.length;
+
+      const max = total - porTela;
+
+      if (index > max) index = max;
+      if (index < 0) index = 0;
+
+      const larguraCard = cards[0].offsetWidth + 24;
+
+      track.style.transform = `translateX(-${index * larguraCard}px)`;
+
+      btnEsq.style.opacity = index > 0 ? "1" : "0";
+      btnEsq.style.pointerEvents = index > 0 ? "all" : "none";
+
+      btnDir.style.opacity = index < max ? "1" : "0";
+      btnDir.style.pointerEvents = index < max ? "all" : "none";
+    }
+
+    btnDir.addEventListener('click', () => {
+      index++;
+      atualizar();
+    });
+
+    btnEsq.addEventListener('click', () => {
+      index--;
+      atualizar();
+    });
+
+    window.addEventListener('resize', atualizar);
+
+    atualizar();
+  </script>
+
+  <script src="voltar.js"></script>
+</body>
+
+</html>

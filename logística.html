@@ -1,0 +1,603 @@
+# Página Profissional de Orçamentos — Serviços de Logística
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamentos Logísticos | Sua Empresa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1b2d;
+      --card: #12243b;
+      --text: #ffffff;
+      --muted: #b6bfd0;
+      --accent: #00d2ff;
+      --accent2: #00ffb3;
+      --shadow: 0 0 30px rgba(0, 210, 255, .18);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #07111f, #0d1b2d, #132844);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 10, 20, .45);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--accent2);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 170px 8% 100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent2);
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: .3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent2);
+      color: #000;
+      box-shadow: 0 0 25px rgba(0, 255, 179, .25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-5px);
+    }
+
+    .hero-card {
+      width: 420px;
+      max-width: 100%;
+      background: linear-gradient(180deg, #102039, #172d4c);
+      border-radius: 35px;
+      padding: 40px;
+      border: 1px solid rgba(255, 255, 255, .05);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 30px;
+      font-size: 1.7rem;
+    }
+
+    .mini-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .03);
+      margin-bottom: 15px;
+      transition: .3s;
+    }
+
+    .mini-price:hover {
+      background: rgba(0, 255, 179, .08);
+      transform: translateX(8px);
+    }
+
+    .mini-price span {
+      color: var(--muted);
+    }
+
+    .mini-price strong {
+      color: var(--accent2);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 70px;
+    }
+
+    .title span {
+      color: var(--accent2);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #11223a, #172d4c);
+      padding: 40px 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, .05);
+      transition: .4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      background: rgba(0, 255, 179, .06);
+      border-radius: 50%;
+      top: -60px;
+      right: -60px;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px rgba(0, 210, 255, .12);
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .price {
+      font-size: 2rem;
+      color: var(--accent2);
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .features li {
+      list-style: none;
+      color: #dfe7f4;
+    }
+
+    .highlight {
+      border: 1px solid rgba(0, 255, 179, .25);
+      transform: scale(1.03);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, .03);
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .number {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--accent2);
+      color: #000;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.4rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(180deg, #11223a, #183150);
+      border-top: 1px solid rgba(255, 255, 255, .05);
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+    }
+
+    .cta p {
+      max-width: 750px;
+      margin: 0 auto 35px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 40px 8%;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    @media(max-width:900px) {
+
+      header {
+        padding: 20px 5%;
+      }
+
+      .hero {
+        padding: 150px 5% 80px;
+        flex-direction: column;
+      }
+
+      section {
+        padding: 80px 5%;
+      }
+
+      .hero-text h1,
+      .title,
+      .cta h2 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media(max-width:600px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .card,
+      .hero-card {
+        padding: 30px 24px;
+      }
+
+      .buttons {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">Logística Pro</a>
+
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#orcamentos">Orçamentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>
+        Soluções profissionais em
+        <span>logística e organização empresarial</span>
+      </h1>
+
+      <p>
+        Consultoria logística completa para empresas que desejam reduzir custos,
+        melhorar processos, otimizar estoques e aumentar a eficiência operacional.
+        Atuamos com organização, planejamento estratégico, controle de qualidade
+        e gestão inteligente.
+      </p>
+
+      <div class="buttons">
+        <a href="#orcamentos" class="btn btn-primary">Ver Serviços</a>
+        <a href="#contato" class="btn btn-secondary">Solicitar Consultoria</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Faixa de investimento</h3>
+
+      <div class="mini-price">
+        <span>Consultoria Logística</span>
+        <strong>R$ 600+</strong>
+      </div>
+
+      <div class="mini-price">
+        <span>Gestão de Estoque</span>
+        <strong>R$ 800+</strong>
+      </div>
+
+      <div class="mini-price">
+        <span>Controle de Qualidade</span>
+        <strong>R$ 700+</strong>
+      </div>
+
+      <div class="mini-price">
+        <span>Planejamento Operacional</span>
+        <strong>R$ 1.200+</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="orcamentos">
+
+    <h2 class="title">Serviços de <span>Logística</span></h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Consultoria Organizacional</h3>
+
+        <p>
+          Análise completa da operação para identificar falhas,
+          desperdícios e oportunidades de melhoria.
+        </p>
+
+        <div class="price">R$ 600+</div>
+
+        <ul class="features">
+          <li>✔ Diagnóstico operacional</li>
+          <li>✔ Planejamento estratégico</li>
+          <li>✔ Otimização de processos</li>
+          <li>✔ Redução de custos</li>
+          <li>✔ Relatório técnico</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">Solicitar</a>
+      </div>
+
+      <div class="card highlight">
+        <h3>Gestão de Estoque</h3>
+
+        <p>
+          Organização inteligente para melhorar o controle de produtos,
+          entradas, saídas e armazenagem.
+        </p>
+
+        <div class="price">R$ 800+</div>
+
+        <ul class="features">
+          <li>✔ Controle de inventário</li>
+          <li>✔ Organização física</li>
+          <li>✔ Redução de perdas</li>
+          <li>✔ Padronização</li>
+          <li>✔ Fluxo otimizado</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">Solicitar</a>
+      </div>
+
+      <div class="card">
+        <h3>Controle de Qualidade</h3>
+
+        <p>
+          Implantação de processos para garantir qualidade,
+          padronização e eficiência operacional.
+        </p>
+
+        <div class="price">R$ 700+</div>
+
+        <ul class="features">
+          <li>✔ Inspeção operacional</li>
+          <li>✔ Padronização interna</li>
+          <li>✔ Indicadores de qualidade</li>
+          <li>✔ Relatórios de desempenho</li>
+          <li>✔ Correção de falhas</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">Solicitar</a>
+      </div>
+
+      <div class="card">
+        <h3>Planejamento Logístico</h3>
+
+        <p>
+          Desenvolvimento de estratégias para transporte,
+          armazenagem e distribuição eficiente.
+        </p>
+
+        <div class="price">R$ 1.200+</div>
+
+        <ul class="features">
+          <li>✔ Planejamento operacional</li>
+          <li>✔ Gestão de fluxo</li>
+          <li>✔ Distribuição eficiente</li>
+          <li>✔ Relatórios estratégicos</li>
+          <li>✔ Análise de produtividade</li>
+        </ul>
+
+        <a href="#contato" class="btn btn-primary">Solicitar</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="processo">
+
+    <h2 class="title">Como funciona a <span>consultoria</span></h2>
+
+    <div class="process">
+
+      <div class="step">
+        <div class="number">1</div>
+        <h3>Análise</h3>
+        <p>Levantamento completo da estrutura e dos processos atuais.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">2</div>
+        <h3>Diagnóstico</h3>
+        <p>Identificação de falhas, gargalos e desperdícios operacionais.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">3</div>
+        <h3>Planejamento</h3>
+        <p>Criação de estratégias e melhorias personalizadas.</p>
+      </div>
+
+      <div class="step">
+        <div class="number">4</div>
+        <h3>Implementação</h3>
+        <p>Acompanhamento e otimização dos novos processos.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta" id="contato">
+
+    <h2>Precisa melhorar sua operação logística?</h2>
+
+    <p>
+      Solicite um orçamento personalizado e descubra como otimizar
+      processos, reduzir custos e aumentar a produtividade da sua empresa.
+    </p>
+
+    <div class="buttons" style="justify-content:center;">
+      <a href="https://wa.me/5511999999999" class="btn btn-primary" target="_blank">
+        Chamar no WhatsApp
+      </a>
+
+      <a href="mailto:contato@suaempresa.com" class="btn btn-secondary">
+        Enviar E-mail
+      </a>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 — Sua Empresa de Logística | Consultoria & Gestão Operacional
+  </footer>
+
+  <script src="voltar.js"></script>
+</body>
+
+</html>
+```
+
+## Personalização
+
+* Troque o nome da empresa.
+* Atualize WhatsApp e e-mail.
+* Ajuste os valores conforme seus serviços.
+* Você pode integrar esta página ao seu site principal.
+* Também pode adicionar imagens, gráficos e depoimentos.

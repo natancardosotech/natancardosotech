@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Casino Roulette PRO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* RESET */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* BODY */
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .9)),
+        url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1600&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 30px;
+      overflow-x: hidden;
+    }
+
+    /* CONTAINER */
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 520px;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* LEFT */
+
+    .left {
+      animation: fadeUp 1s ease;
+    }
+
+    .left h1 {
+      font-size: 72px;
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 25px;
+    }
+
+    .left h1 span {
+      color: #16a34a;
+      text-shadow: 0 0 25px rgba(22, 163, 74, .45);
+    }
+
+    .left p {
+      font-size: 20px;
+      line-height: 1.8;
+      color: #d1d5db;
+      max-width: 700px;
+      margin-bottom: 45px;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 30px;
+      padding: 30px;
+      backdrop-filter: blur(12px);
+      transition: .35s;
+    }
+
+    .stat:hover {
+      transform: translateY(-8px);
+      border-color: #16a34a;
+      box-shadow: 0 15px 35px rgba(22, 163, 74, .2);
+    }
+
+    .stat h2 {
+      font-size: 42px;
+      color: #16a34a;
+      margin-bottom: 10px;
+    }
+
+    .stat span {
+      color: #d1d5db;
+    }
+
+    /* CASINO CARD */
+
+    .casino {
+      background: rgba(0, 0, 0, .78);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 40px;
+      padding: 35px;
+      backdrop-filter: blur(20px);
+
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, .65),
+        0 0 40px rgba(22, 163, 74, .08);
+
+      animation: fadeUp 1s ease;
+    }
+
+    /* TOP */
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .top h2 {
+      font-size: 40px;
+      font-weight: 900;
+    }
+
+    .top p {
+      color: #d1d5db;
+      margin-top: 5px;
+    }
+
+    .icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 24px;
+      background: rgba(22, 163, 74, .15);
+      border: 1px solid rgba(22, 163, 74, .25);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 32px;
+      color: #16a34a;
+    }
+
+    /* SELECT */
+
+    .choose label {
+      display: block;
+      margin-bottom: 12px;
+      color: white;
+      font-size: 15px;
+    }
+
+    select {
+      width: 100%;
+      height: 70px;
+      border: none;
+      outline: none;
+      border-radius: 24px;
+      padding: 0 20px;
+
+      background: #111827;
+      color: white;
+      font-size: 20px;
+
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    /* BUTTON */
+
+    .play-btn {
+      width: 100%;
+      height: 75px;
+      margin-top: 25px;
+
+      border: none;
+      border-radius: 28px;
+
+      background: #dc2626;
+      color: white;
+
+      font-size: 22px;
+      font-weight: 900;
+
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .play-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(220, 38, 38, .28);
+    }
+
+    /* ROULETTE */
+
+    .roulette {
+      width: 220px;
+      height: 220px;
+
+      border-radius: 50%;
+
+      margin: 40px auto 30px;
+
+      background:
+        radial-gradient(circle, #14532d 20%, #052e16 70%);
+
+      border: 10px solid white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 70px;
+      font-weight: 900;
+
+      color: white;
+
+      transition: 1.2s ease;
+
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, .6),
+        0 0 30px rgba(22, 163, 74, .2);
+    }
+
+    /* RESULT */
+
+    .result {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .result h3 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .result p {
+      color: #d1d5db;
+    }
+
+    .win {
+      color: #22c55e;
+    }
+
+    .lose {
+      color: #ef4444;
+    }
+
+    /* HISTORY */
+
+    .history {
+      margin-top: 20px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .history-top h4 {
+      font-size: 22px;
+    }
+
+    .history-top span {
+      color: #d1d5db;
+      font-size: 14px;
+    }
+
+    .history-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .history-item {
+      height: 60px;
+      border-radius: 18px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 22px;
+      font-weight: 800;
+
+      border: 2px solid rgba(255, 255, 255, .08);
+
+      animation: fadeIn .4s ease;
+    }
+
+    .red {
+      background: #dc2626;
+    }
+
+    .black {
+      background: #000000;
+    }
+
+    .green {
+      background: #16a34a;
+    }
+
+    /* ANIMAÇÕES */
+
+    @keyframes fadeUp {
+
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    @keyframes fadeIn {
+
+      from {
+        opacity: 0;
+        transform: scale(.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:1100px) {
+
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        text-align: center;
+      }
+
+      .left p {
+        margin: auto;
+        margin-bottom: 40px;
+      }
+
+    }
+
+    @media(max-width:700px) {
+
+      .left h1 {
+        font-size: 48px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .history-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .casino {
+        padding: 25px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <h1>
+        Cassino profissional de
+        <span>roleta aleatória</span>
+      </h1>
+
+      <p>
+        Escolha números entre 0 e 36, gire a roleta
+        e acompanhe as últimas 10 rodadas em tempo real.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h2>0-36</h2>
+          <span>Números aleatórios</span>
+        </div>
+
+        <div class="stat">
+          <h2>10</h2>
+          <span>Últimas rodadas</span>
+        </div>
+
+        <div class="stat">
+          <h2>PRO</h2>
+          <span>Visual cassino premium</span>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+
+    <div class="casino">
+
+      <div class="top">
+
+        <div>
+          <h2>Roulette PRO</h2>
+          <p>Escolha seu número</p>
+        </div>
+
+        <div class="icon">
+          🎰
+        </div>
+
+      </div>
+
+
+      <!-- SELECT -->
+
+      <div class="choose">
+
+        <label>
+          Número escolhido:
+        </label>
+
+        <select id="numberSelect"></select>
+
+      </div>
+
+
+      <!-- BUTTON -->
+
+      <button class="play-btn" id="playBtn">
+        Girar roleta
+      </button>
+
+
+      <!-- ROULETTE -->
+
+      <div class="roulette" id="roulette">
+        ?
+      </div>
+
+
+      <!-- RESULT -->
+
+      <div class="result">
+
+        <h3 id="status">
+          Boa sorte!
+        </h3>
+
+        <p id="info">
+          Escolha um número e clique em girar
+        </p>
+
+      </div>
+
+
+      <!-- HISTORY -->
+
+      <div class="history">
+
+        <div class="history-top">
+
+          <h4>
+            Últimas 10 rodadas
+          </h4>
+
+          <span>
+            Atualização automática
+          </span>
+
+        </div>
+
+        <div class="history-list" id="historyList">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* ELEMENTOS */
+
+    const numberSelect =
+      document.getElementById("numberSelect");
+
+    const playBtn =
+      document.getElementById("playBtn");
+
+    const roulette =
+      document.getElementById("roulette");
+
+    const statusText =
+      document.getElementById("status");
+
+    const info =
+      document.getElementById("info");
+
+    const historyList =
+      document.getElementById("historyList");
+
+    /* HISTÓRICO */
+
+    const historyNumbers = [];
+
+    /* SELECT 0-36 */
+
+    for (let i = 0; i <= 36; i++) {
+
+      const option =
+        document.createElement("option");
+
+      option.value = i;
+
+      option.innerHTML = i;
+
+      numberSelect.appendChild(option);
+
+    }
+
+    /* COR DOS NÚMEROS */
+
+    function getColor(number) {
+
+      if (number === 0) {
+        return "green";
+      }
+
+      const redNumbers = [
+        1, 3, 5, 7, 9, 12, 14, 16, 18,
+        19, 21, 23, 25, 27, 30, 32, 34, 36
+      ];
+
+      return redNumbers.includes(number)
+        ? "red"
+        : "black";
+
+    }
+
+    /* HISTÓRICO */
+
+    function updateHistory() {
+
+      historyList.innerHTML = "";
+
+      historyNumbers.forEach(number => {
+
+        const div =
+          document.createElement("div");
+
+        div.classList.add(
+          "history-item",
+          getColor(number)
+        );
+
+        div.innerHTML = number;
+
+        historyList.appendChild(div);
+
+      });
+
+    }
+
+    /* GIRAR ROLETA */
+
+    playBtn.addEventListener("click", () => {
+
+      const chosen =
+        Number(numberSelect.value);
+
+      playBtn.innerHTML =
+        "Girando...";
+
+      roulette.style.transform =
+        "rotate(1440deg)";
+
+      let counter = 0;
+
+      const animation = setInterval(() => {
+
+        roulette.innerHTML =
+          Math.floor(Math.random() * 37);
+
+        counter++;
+
+        if (counter > 20) {
+
+          clearInterval(animation);
+
+          const randomNumber =
+            Math.floor(Math.random() * 37);
+
+          roulette.innerHTML =
+            randomNumber;
+
+          roulette.style.transform =
+            "rotate(0deg)";
+
+          /* HISTÓRICO */
+
+          historyNumbers.unshift(randomNumber);
+
+          if (historyNumbers.length > 10) {
+            historyNumbers.pop();
+          }
+
+          updateHistory();
+
+          /* RESULTADO */
+
+          if (randomNumber === chosen) {
+
+            statusText.innerHTML =
+              "VOCÊ GANHOU!";
+
+            statusText.className =
+              "win";
+
+            info.innerHTML =
+              `A roleta caiu no número ${randomNumber}`;
+
+          } else {
+
+            statusText.innerHTML =
+              "Você perdeu";
+
+            statusText.className =
+              "lose";
+
+            info.innerHTML =
+              `Seu número era ${chosen} e caiu ${randomNumber}`;
+
+          }
+
+          playBtn.innerHTML =
+            "Girar novamente";
+
+        }
+
+      }, 100);
+
+    });
+
+  </script>
+
+  <script src="voltar.js"></script>
+</body>
+
+</html>

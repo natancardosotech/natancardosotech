@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Lumina Moda - Elegância, tendência e qualidade. Roupas, acessórios e calçados premium para quem vive a moda com estilo.">
+    <title>Lumina Moda • Elegância que Inspira</title>
+
+    <!-- Tailwind CSS (versão de demonstração - funciona perfeitamente) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+
+        :root {
+            --accent: #c026d3;
+        }
+
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-duration: 150ms;
+        }
+
+        .logo-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+                url('https://picsum.photos/id/1005/1920/1080');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #c026d3;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(192 38 211);
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #c026d3 var(--scroll), transparent var(--scroll));
+            z-index: 50;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+    <!-- SCROLL PROGRESS -->
+    <div id="scrollProgress" class="scroll-progress"></div>
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-[#c026d3] text-white rounded-2xl flex items-center justify-center text-3xl">✺
+                    </div>
+                    <h1 class="logo-font text-4xl font-bold tracking-tighter text-gray-900">Lumina</h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-10 text-gray-800 font-medium">
+                    <a href="#inicio" onclick="smoothScrollTo('inicio')"
+                        class="nav-link text-sm uppercase tracking-widest">Início</a>
+                    <a href="#sobre" onclick="smoothScrollTo('sobre')"
+                        class="nav-link text-sm uppercase tracking-widest">Sobre Nós</a>
+                    <a href="#colecoes" onclick="smoothScrollTo('colecoes')"
+                        class="nav-link text-sm uppercase tracking-widest">Coleções</a>
+                    <a href="#loja" onclick="smoothScrollTo('loja')"
+                        class="nav-link text-sm uppercase tracking-widest">Loja</a>
+                    <a href="#tendencias" onclick="smoothScrollTo('tendencias')"
+                        class="nav-link text-sm uppercase tracking-widest">Tendências</a>
+                    <a href="#contato" onclick="smoothScrollTo('contato')"
+                        class="nav-link text-sm uppercase tracking-widest">Contato</a>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <!-- Carrinho -->
+                    <button onclick="alert('🛍️ Carrinho em breve!')"
+                        class="relative text-2xl text-gray-700 hover:text-[#c026d3]">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span
+                            class="absolute -top-1 -right-1 text-xs bg-[#c026d3] text-white w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                    </button>
+
+                    <!-- Busca -->
+                    <button onclick="alert('🔎 Busca em breve!')" class="text-2xl text-gray-700 hover:text-[#c026d3]">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                    <!-- Login -->
+                    <button onclick="alert('👤 Área do cliente em breve!')"
+                        class="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-[#c026d3]">
+                        <i class="fa-solid fa-user"></i>
+                        <span class="hidden md:block">Entrar</span>
+                    </button>
+
+                    <!-- Mobile Menu -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-3xl text-gray-800">
+                        <i id="menuIcon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-white border-t px-6 py-8">
+                <div class="flex flex-col gap-6 text-lg font-medium">
+                    <a href="#inicio" onclick="toggleMobileMenu();smoothScrollTo('inicio')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-house w-6"></i> Início</a>
+                    <a href="#sobre" onclick="toggleMobileMenu();smoothScrollTo('sobre')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-circle-info w-6"></i> Sobre Nós</a>
+                    <a href="#colecoes" onclick="toggleMobileMenu();smoothScrollTo('colecoes')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-shirt w-6"></i> Coleções</a>
+                    <a href="#loja" onclick="toggleMobileMenu();smoothScrollTo('loja')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-store w-6"></i> Loja</a>
+                    <a href="#tendencias" onclick="toggleMobileMenu();smoothScrollTo('tendencias')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-fire w-6"></i> Tendências</a>
+                    <a href="#contato" onclick="toggleMobileMenu();smoothScrollTo('contato')"
+                        class="flex items-center gap-3"><i class="fa-solid fa-envelope w-6"></i> Contato</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="max-w-xl">
+                <div
+                    class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md text-white text-sm font-medium px-6 py-3 rounded-3xl mb-6">
+                    NOVA COLEÇÃO OUTONO 2026
+                </div>
+                <h1 class="text-6xl md:text-7xl font-bold logo-font leading-none tracking-tighter mb-6">
+                    A moda que<br>conta a sua<br><span class="text-[#c026d3]">história.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-10">Peças exclusivas, tecidos premium e designs que
+                    elevam seu estilo todos os dias.</p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#loja" onclick="smoothScrollTo('loja')"
+                        class="bg-[#c026d3] hover:bg-[#a21caf] text-white px-10 py-6 rounded-3xl text-xl font-semibold flex items-center gap-4">
+                        EXPLORAR COLEÇÃO
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#colecoes" onclick="smoothScrollTo('colecoes')"
+                        class="border-2 border-white text-white px-10 py-6 rounded-3xl text-xl font-semibold flex items-center">
+                        VER COLEÇÕES
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center gap-8 text-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-truck text-[#c026d3]"></i>
+                        <div>Frete grátis acima de R$ 399</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-[#c026d3]"></i>
+                        <div>Garantia de 30 dias</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-[#c026d3]"></i>
+                        <div>Moda sustentável</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-7">
+                    <span class="text-[#c026d3] font-semibold tracking-widest">DESDE 2019 • SÃO PAULO</span>
+                    <h2 class="text-5xl font-bold logo-font mt-3 leading-none">Elegância com propósito.</h2>
+                    <p class="mt-8 text-lg text-gray-600 max-w-lg">
+                        Lumina nasceu da paixão por moda autêntica. Criamos peças que celebram a individualidade, usando
+                        tecidos sustentáveis e artesãos brasileiros.
+                    </p>
+                    <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+                        <div>
+                            <p class="text-5xl font-bold text-[#c026d3]">120k+</p>
+                            <p class="text-sm font-medium">Clientes felizes</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-bold text-[#c026d3]">48</p>
+                            <p class="text-sm font-medium">Coleções lançadas</p>
+                        </div>
+                        <div>
+                            <p class="text-5xl font-bold text-[#c026d3]">100%</p>
+                            <p class="text-sm font-medium">Materiais premium</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <img src="https://picsum.photos/id/1011/1200/900" alt="Ateliê Lumina Moda"
+                        class="rounded-3xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLEÇÕES -->
+    <section id="colecoes" class="py-24 bg-gray-50">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-12">
+                <span class="text-[#c026d3] text-sm font-semibold">COLEÇÕES 2026</span>
+                <h2 class="text-5xl font-bold logo-font mt-3">Encontre seu estilo</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Coleção 1 -->
+                <div class="group">
+                    <div class="overflow-hidden rounded-3xl">
+                        <img src="img/imagens/Mulher elegante.jpg" alt="Coleção Mulher"
+                            class="w-full aspect-[4/5] object-cover group-hover:scale-110">
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Mulher – Outono</h3>
+                    <p class="text-gray-500">Vestidos, blazers e looks elegantes</p>
+                </div>
+
+                <!-- Coleção 2 -->
+                <div class="group">
+                    <div class="overflow-hidden rounded-3xl">
+                        <img src="img/imagens/homen street luxe.webp" alt="Coleção Masculina"
+                            class="w-full aspect-[4/5] object-cover group-hover:scale-110">
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Homem – Street Luxe</h3>
+                    <p class="text-gray-500">Jaquetas, camisas e calças modernas</p>
+                </div>
+
+                <!-- Coleção 3 -->
+                <div class="group">
+                    <div class="overflow-hidden rounded-3xl">
+                        <img src="img/imagens/óculos de sol.jpg" alt="Acessórios"
+                            class="w-full aspect-[4/5] object-cover group-hover:scale-110">
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Acessórios</h3>
+                    <p class="text-gray-500">Bolsas, joias e óculos de sol</p>
+                </div>
+
+                <!-- Coleção 4 -->
+                <div class="group">
+                    <div class="overflow-hidden rounded-3xl">
+                        <img src="img/imagens/calçados.jpg" alt="Calçados"
+                            class="w-full aspect-[4/5] object-cover group-hover:scale-110">
+                    </div>
+                    <h3 class="mt-6 text-2xl font-semibold">Calçados</h3>
+                    <p class="text-gray-500">Sneakers, saltos e botas premium</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOJA - PRODUTOS EM DESTAQUE -->
+    <section id="loja" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="text-5xl font-bold logo-font">Produtos em destaque</h2>
+                <a href="#" onclick="alert('Loja completa em breve!')"
+                    class="text-[#c026d3] font-semibold flex items-center gap-3 hover:gap-5">Ver todos os produtos <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8">
+                <!-- Produto 1 -->
+                <div class="product-card bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="img/imagens/vestido.jpg" alt="Vestido Midi" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-semibold">Vestido Midi Floral</h4>
+                        <p class="text-gray-500 text-sm">Linho premium • 4 cores</p>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="text-2xl font-bold">R$ 289</span>
+                            <button onclick="adicionarCarrinho()"
+                                class="bg-[#c026d3] text-white px-6 py-3 rounded-2xl text-sm">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="img/imagens/blazer.jpg" alt="Blazer Oversize" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-semibold">Blazer Oversize Bege</h4>
+                        <p class="text-gray-500 text-sm">100% lã • Unissex</p>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="text-2xl font-bold">R$ 419</span>
+                            <button onclick="adicionarCarrinho()"
+                                class="bg-[#c026d3] text-white px-6 py-3 rounded-2xl text-sm">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="img/imagens/tenis snaker.webp" alt="Sneaker Branco" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-semibold">Sneaker Couro Branco</h4>
+                        <p class="text-gray-500 text-sm">Edição limitada</p>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="text-2xl font-bold">R$ 359</span>
+                            <button onclick="adicionarCarrinho()"
+                                class="bg-[#c026d3] text-white px-6 py-3 rounded-2xl text-sm">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="product-card bg-white border border-gray-100 rounded-3xl overflow-hidden">
+                    <img src="img/imagens/bolsa.webp" alt="Bolsa Tote" class="w-full h-80 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-semibold">Bolsa Tote Couro</h4>
+                        <p class="text-gray-500 text-sm">Preto clássico</p>
+                        <div class="flex justify-between items-end mt-4">
+                            <span class="text-2xl font-bold">R$ 229</span>
+                            <button onclick="adicionarCarrinho()"
+                                class="bg-[#c026d3] text-white px-6 py-3 rounded-2xl text-sm">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TENDÊNCIAS -->
+    <section id="tendencias" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <h2 class="text-5xl font-bold logo-font text-center mb-12">Tendências da Temporada</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="rounded-3xl overflow-hidden">
+                    <img src="img/imagens/Denim reinventado2.jpg" alt="Tendência 1" class="w-full h-96 object-cover">
+                    <div class="p-8">
+                        <span class="text-[#c026d3] text-xs">TRENDING</span>
+                        <h3 class="text-3xl font-semibold mt-2">Denim reinventado</h3>
+                        <p class="text-gray-400 mt-4">Calças cargo, jaquetas oversized e saias midi em jeans premium.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden">
+                    <img src="img/imagens/cores vibrantes 2.jpg" alt="Tendência 2" class="w-full h-96 object-cover">
+                    <div class="p-8">
+                        <span class="text-[#c026d3] text-xs">TRENDING</span>
+                        <h3 class="text-3xl font-semibold mt-2">Cores vibrantes</h3>
+                        <p class="text-gray-400 mt-4">Rosa shocking, verde limão e laranja queimado dominam o outono.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden">
+                    <img src="img/imagens/corrente hip hop.avif" alt="Tendência 3" class="w-full h-96 object-cover">
+                    <div class="p-8">
+                        <span class="text-[#c026d3] text-xs">TRENDING</span>
+                        <h3 class="text-3xl font-semibold mt-2">Acessórios maximalistas</h3>
+                        <p class="text-gray-400 mt-4">Colares statement, brincos grandes e cintos com fivela dourada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <h2 class="text-center text-4xl font-bold mb-12">O que nossos clientes dizem</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <div class="text-[#c026d3] text-4xl">★★★★★</div>
+                    <p class="mt-6 text-lg">"O vestido que comprei é perfeito! Qualidade impecável e caimento incrível.
+                        Me sinto poderosa toda vez que uso."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/64/64/64" class="w-12 h-12 rounded-2xl" alt="">
+                        <div>
+                            <p class="font-semibold">Mariana Silva</p>
+                            <p class="text-sm text-gray-500">São Paulo • Cliente desde 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <div class="text-[#c026d3] text-4xl">★★★★☆</div>
+                    <p class="mt-6 text-lg">"A jaqueta de couro é a peça mais comentada do meu guarda-roupa. Entrega
+                        rápida e embalagem linda!"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/1009/64/64" class="w-12 h-12 rounded-2xl" alt="">
+                        <div>
+                            <p class="font-semibold">João Mendes</p>
+                            <p class="text-sm text-gray-500">Rio de Janeiro • Cliente desde 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <div class="text-[#c026d3] text-4xl">★★★★★</div>
+                    <p class="mt-6 text-lg">"Comprei os brincos e a bolsa. Tudo combina perfeitamente. Lumina é sinônimo
+                        de estilo e sofisticação."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <img src="https://picsum.photos/id/201/64/64" class="w-12 h-12 rounded-2xl" alt="">
+                        <div>
+                            <p class="font-semibold">Letícia Costa</p>
+                            <p class="text-sm text-gray-500">Belo Horizonte • Cliente desde 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="bg-[#c026d3] py-16 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 text-center">
+            <h2 class="text-4xl font-bold">Fique por dentro das novidades</h2>
+            <p class="text-xl mt-4">Receba em primeira mão lançamentos, descontos exclusivos e tendências.</p>
+
+            <form
+                onsubmit="event.preventDefault(); alert('✅ Inscrito com sucesso! Você receberá nossas novidades no e-mail.');"
+                class="max-w-md mx-auto mt-10 flex">
+                <input type="email" placeholder="Seu melhor e-mail" required
+                    class="flex-1 bg-white text-gray-900 rounded-l-3xl px-8 py-6 text-lg outline-none">
+                <button type="submit"
+                    class="bg-white text-[#c026d3] font-semibold px-12 rounded-r-3xl">INSCREVER</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTATO + FOOTER -->
+    <footer id="contato" class="bg-gray-900 text-gray-300">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 py-16">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-4">
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <div
+                            class="w-9 h-9 bg-[#c026d3] text-white rounded-2xl flex items-center justify-center text-3xl">
+                            ✺</div>
+                        <h1 class="logo-font text-4xl font-bold">Lumina</h1>
+                    </div>
+                    <p class="text-gray-400">Moda com alma. Feita no Brasil, pensada para o mundo.</p>
+                    <div class="flex gap-6 text-3xl mt-10">
+                        <i onclick="window.open('https://instagram.com/luminamoda','_blank')"
+                            class="fa-brands fa-instagram cursor-pointer hover:text-white"></i>
+                        <i onclick="window.open('https://tiktok.com/@luminamoda','_blank')"
+                            class="fa-brands fa-tiktok cursor-pointer hover:text-white"></i>
+                        <i onclick="window.open('https://pinterest.com/luminamoda','_blank')"
+                            class="fa-brands fa-pinterest cursor-pointer hover:text-white"></i>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="font-semibold text-white mb-6">Empresa</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white">Sobre nós</a></li>
+                        <li><a href="#" class="hover:text-white">Carreira</a></li>
+                        <li><a href="#" class="hover:text-white">Sustentabilidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="font-semibold text-white mb-6">Ajuda</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white">Envio e entrega</a></li>
+                        <li><a href="#" class="hover:text-white">Trocas e devoluções</a></li>
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-semibold text-white mb-6">Atendimento</h4>
+                    <p class="text-2xl">📍 Rua Oscar Freire, 1234 • São Paulo – SP</p>
+                    <p class="mt-6">WhatsApp: (11) 99999-8888</p>
+                    <p class="text-sm text-gray-400 mt-12">© 2026 Lumina Moda LTDA. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        // Tailwind script initialization
+        function initializeTailwind() {
+            return { config(userConfig = {}) { return { content: [], theme: { extend: {} }, plugins: [], ...userConfig } } }
+        }
+        document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(initializeTailwind()))
+
+        // Scroll progress
+        function updateScrollProgress() {
+            const scrollTop = window.scrollY
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+            const scrollPercent = (scrollTop / docHeight) * 100
+            document.getElementById('scrollProgress').style.setProperty('--scroll', `${scrollPercent}%`)
+        }
+
+        function smoothScrollTo(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' })
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            const icon = document.getElementById('menuIcon')
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'block'
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.style.display = 'none'
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+
+        function adicionarCarrinho() {
+            alert('✅ Produto adicionado à sacola!')
+        }
+
+        // Inicialização
+        window.onload = () => {
+            window.addEventListener('scroll', updateScrollProgress)
+            console.log('%c✅ Site Lumina Moda carregado com sucesso! Totalmente responsivo e com imagens profissionais do nicho de moda.', 'color:#c026d3; font-weight:bold')
+        }
+    </script>
+    <script src="voltar.js"></script>
+</body>
+
+</html>
