@@ -33,6 +33,27 @@
       overflow-x: hidden;
     }
 
+    /* BOTÃO VOLTAR */
+    .btn-voltar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 9999;
+      background: #6b7280;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+      display: inline-block;
+    }
+
+    .btn-voltar:hover {
+      background: #4b5563;
+    }
+
     .container {
       width: 100%;
       max-width: 1300px;
@@ -296,6 +317,7 @@
 
       body {
         padding: 20px;
+        padding-top: 70px;
       }
 
       .currencies {
@@ -327,6 +349,8 @@
 </head>
 
 <body>
+
+  <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar">← Voltar</a>
 
   <div class="container">
 
@@ -374,7 +398,6 @@
 
     </div>
 
-
     <!-- RIGHT -->
 
     <div class="converter">
@@ -397,7 +420,6 @@
 
         <input type="number" id="amount" value="1">
       </div>
-
 
       <div class="flex">
 
@@ -441,9 +463,6 @@
 
   </div>
 
-
-
-
   <script>
 
     const amount = document.getElementById("amount");
@@ -484,7 +503,6 @@
 
     fromCurrency.value = "USD";
     toCurrency.value = "BRL";
-
 
     async function convertCurrency() {
 
@@ -538,7 +556,6 @@
 
   </script>
 
-  <script src="voltar.js"></script>
 </body>
 
 </html>

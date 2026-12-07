@@ -6,6 +6,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PowerFit</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+    }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* BOTÃO VOLTAR */
+    .btn-voltar {
+      background: #6b7280;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .btn-voltar:hover {
+      background: #4b5563;
+    }
+
+    .menu {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    .menu a {
+      font-size: 23px;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: orange;
+    }
+
+    .btn-primary {
+      background: orange;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: #000;
+      margin-bottom: 2px;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgb(0 0 0 / 15%), rgba(0, 0, 0, 0.481)), url(https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1400&q=80);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-content h2 {
+      font-size: 3rem;
+    }
+
+    ul {
+      list-style: none;
+      margin: 15px 0;
+    }
+
+    .btn-glow {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: orange;
+      border-radius: 30px;
+      text-decoration: none;
+      color: black;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px #ff8900;
+    }
+
+    .btn-glow::before {
+      content: "";
+      position: absolute;
+      width: 50%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(45deg);
+      top: -50%;
+      left: -100%;
+      transition: 0.5s;
+    }
+
+    .btn-glow:hover::before {
+      left: 200%;
+    }
+
+    /* SOBRE */
+    .sobre {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1;
+      padding: 30px;
+      background: #111;
+      border-radius: 10px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* PLANOS */
+    .planos {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .planos-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .plano {
+      flex: 1;
+      background: #111;
+      padding: 40px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .plano:hover {
+      transform: scale(1.05);
+    }
+
+    .destaque {
+      border: 2px solid orange;
+    }
+
+    /* TREINOS */
+    .grid {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .treino {
+      flex: 1;
+      background: #111;
+      padding: 22px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .treino:hover {
+      transform: scale(1.05);
+    }
+
+    /* CONTATO */
+    .contato {
+      padding: 100px 20px;
+      text-align: center;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input,
+    textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background: orange;
+      padding: 15px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+    }
+
+    @media (max-width: 620px) {
+      .menu {
+        display: none;
+      }
+
+      .btn-voltar {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -13,7 +268,10 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container nav-container">
-      <h1 class="logo">PowerFit</h1>
+      <div class="nav-left">
+        <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar">← Voltar</a>
+        <h1 class="logo">PowerFit</h1>
+      </div>
       <nav>
         <ul class="menu">
           <li><a href="#home">Início</a></li>
@@ -58,7 +316,6 @@
           <li>Acesso livre</li>
           <li>Horário comercial</li>
         </ul>
-
         <button>Assinar</button>
       </div>
 
@@ -70,7 +327,6 @@
           <li>Acompanhamento</li>
           <li>Acesso total</li>
         </ul>
-
         <button>Assinar</button>
       </div>
 
@@ -82,7 +338,6 @@
           <li>Dieta inclusa</li>
           <li>Prioridade total</li>
         </ul>
-
         <button>Assinar</button>
       </div>
     </div>
@@ -116,252 +371,25 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="voltar.js"></script>
+  <script>
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href"))
+          .scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // Validação simples do formulário
+    const form = document.getElementById("formContato");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Mensagem enviada com sucesso!");
+      form.reset();
+    });
+  </script>
 
 </body>
-
-
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-  }
-
-  body {
-    background: #0a0a0a;
-    color: #fff;
-  }
-
-  .container {
-    width: 90%;
-    margin: auto;
-  }
-
-  /* HEADER */
-  .header {
-    position: fixed;
-    width: 100%;
-    top: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-  }
-
-  .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px;
-  }
-
-  .menu {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-  }
-
-  .menu a {
-    font-size: 23px;
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-  }
-
-
-  .menu a:hover {
-    color: orange;
-  }
-
-  .btn-primary {
-    background: orange;
-    padding: 10px 20px;
-    border-radius: 30px;
-    text-decoration: none;
-    color: #000;
-    margin-bottom: 2px;
-  }
-
-  /* HERO */
-  .hero {
-    height: 100vh;
-    background: linear-gradient(rgb(0 0 0 / 15%), rgba(0, 0, 0, 0.481)), url(https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1400&q=80);
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .hero-content h2 {
-    font-size: 3rem;
-  }
-
-  ul {
-    list-style: none;
-    margin: 15px 0;
-  }
-
-  .btn-glow {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 15px 30px;
-    background: orange;
-    border-radius: 30px;
-    text-decoration: none;
-    color: black;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 20px #ff8900;
-  }
-
-  .btn-glow::before {
-    content: "";
-    position: absolute;
-    width: 50%;
-    height: 200%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: rotate(45deg);
-    top: -50%;
-    left: -100%;
-    transition: 0.5s;
-  }
-
-  .btn-glow:hover::before {
-    left: 200%;
-  }
-
-  /* SOBRE */
-  .sobre {
-    padding: 100px 0;
-    text-align: center;
-  }
-
-  .cards {
-    display: flex;
-    gap: 20px;
-    margin-top: 40px;
-    flex-wrap: wrap;
-  }
-
-  .card {
-    flex: 1;
-    padding: 30px;
-    background: #111;
-    border-radius: 10px;
-    transition: 0.3s;
-    border: none;
-  }
-
-  .card:hover {
-    transform: translateY(-10px);
-  }
-
-  /* PLANOS */
-  .planos {
-    padding: 100px 0;
-    text-align: center;
-  }
-
-  .planos-container {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .plano {
-    flex: 1;
-    background: #111;
-    padding: 40px;
-    border-radius: 10px;
-    transition: 0.3s;
-  }
-
-  .plano:hover {
-    transform: scale(1.05);
-  }
-
-  .destaque {
-    border: 2px solid orange;
-  }
-
-  /* TREINOS */
-  .grid {
-    display: flex;
-    gap: 20px;
-    margin-top: 40px;
-    flex-wrap: wrap;
-  }
-
-  .treino {
-    flex: 1;
-    background: #111;
-    padding: 22px;
-    border-radius: 10px;
-    transition: 0.3s;
-  }
-
-  .treino:hover {
-    transform: scale(1.05);
-  }
-
-  /* CONTATO */
-  .contato {
-    padding: 100px 20px;
-    text-align: center;
-  }
-
-  form {
-    max-width: 400px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  input,
-  textarea {
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-  }
-
-  button {
-    background: orange;
-    padding: 15px;
-    border: none;
-    cursor: pointer;
-  }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 20px;
-    background: #000;
-  }
-</style>
-
-<script>
-  // Scroll suave
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      document.querySelector(this.getAttribute("href"))
-        .scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  // Validação simples do formulário
-  const form = document.getElementById("formContato");
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    alert("Mensagem enviada com sucesso!");
-    form.reset();
-  });
-</script>
-
 
 </html>

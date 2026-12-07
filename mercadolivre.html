@@ -39,10 +39,28 @@
             margin-bottom: 10px;
         }
 
+        /* BOTÃO VOLTAR */
+        .btn-voltar {
+            background: #6b7280;
+            color: #fff !important;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            display: inline-block;
+            flex: none;
+        }
+
+        .btn-voltar:hover {
+            background: #4b5563;
+        }
+
         .search-container {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 10px;
         }
 
         .search-input {
@@ -160,6 +178,30 @@
             color: #777;
             font-size: 14px;
         }
+
+        @media (max-width: 700px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                flex-wrap: wrap;
+            }
+        }
     </style>
 
 </head>
@@ -170,6 +212,8 @@
         <div class="container">
 
             <div class="search-container">
+
+                <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar">← Voltar</a>
 
                 <img alt="logo-mercado-livre" class="logo"
                     src="https://http2.mlstatic.com/D_NQ_NP_758782-MLA78816706095_082024-F.jpg">
@@ -352,7 +396,6 @@
 
     </script>
 
-    <script src="voltar.js"></script>
 </body>
 
 </html>

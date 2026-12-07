@@ -32,6 +32,27 @@
       padding: 30px;
     }
 
+    /* BOTÃO VOLTAR */
+    .btn-voltar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 9999;
+      background: #6b7280;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+      display: inline-block;
+    }
+
+    .btn-voltar:hover {
+      background: #4b5563;
+    }
+
     .calculator {
       width: 100%;
       max-width: 430px;
@@ -180,6 +201,8 @@
 
 <body>
 
+  <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar">← Voltar</a>
+
   <div class="calculator">
 
     <div class="top">
@@ -192,7 +215,6 @@
 
     </div>
 
-
     <div class="display">
 
       <div class="history" id="history"></div>
@@ -202,7 +224,6 @@
       </div>
 
     </div>
-
 
     <div class="buttons">
 
@@ -222,7 +243,6 @@
         ×
       </button>
 
-
       <button onclick="appendValue('7')">
         7
       </button>
@@ -238,7 +258,6 @@
       <button class="operator" onclick="appendValue('-')">
         −
       </button>
-
 
       <button onclick="appendValue('4')">
         4
@@ -256,7 +275,6 @@
         +
       </button>
 
-
       <button onclick="appendValue('1')">
         1
       </button>
@@ -273,7 +291,6 @@
         ⌫
       </button>
 
-
       <button class="zero" onclick="appendValue('0')">
         0
       </button>
@@ -281,7 +298,6 @@
       <button onclick="appendValue('.')">
         .
       </button>
-
 
       <!-- BOTÃO = -->
       <button class="equal" onclick="calculate()">
@@ -291,7 +307,6 @@
     </div>
 
   </div>
-
 
   <script>
 
@@ -350,7 +365,6 @@
 
     }
 
-
     document.addEventListener("keydown", (e) => {
 
       const key = e.key;
@@ -382,7 +396,6 @@
     });
 
   </script>
-  <script src="voltar.js"></script>
 </body>
 
 </html>

@@ -53,6 +53,29 @@
       border-bottom: 1px solid rgba(255, 255, 255, .06);
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* BOTÃO VOLTAR */
+    .btn-voltar {
+      background: #6b7280;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .btn-voltar:hover {
+      background: #4b5563;
+    }
+
     .logo {
       font-size: 1.7rem;
       font-weight: 700;
@@ -404,7 +427,10 @@
 
   <header>
 
-    <a href="#" class="logo">Natan.dev</a>
+    <div class="header-left">
+      <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar">← Voltar</a>
+      <a href="#" class="logo">Natan.dev</a>
+    </div>
 
     <nav>
       <a href="#servicos">Serviços</a>
@@ -654,8 +680,6 @@
     © 2026 — Natan Cardoso | Desenvolvedor Fullstack & Agentes de IA. Todos os direitos reservados.
   </footer>
 
-
-  <script src="voltar.js"></script>
 </body>
 
 </html>
