@@ -33,6 +33,30 @@
       pointer-events: none;
     }
 
+    /* BOTÃO VOLTAR 2 - CINZA - CANTO SUPERIOR ESQUERDO */
+    /* Voltar 1 = sites pequenos -> volta pro Portfólio */
+    /* Voltar 2 = Portfólio -> volta pra Calculadora de Visitantes */
+    .btn-voltar-2 {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 99999;
+      display: inline-block;
+      background: #5A6874;
+      color: #fff;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    .btn-voltar-2:hover {
+      background: #6E7D8A;
+    }
+
     @media (max-width: 768px) {
       .caixa-fullstack {
         top: 78px;
@@ -47,6 +71,8 @@
 </head>
 
 <body>
+
+  <a href="https://natancardosotech.github.io/calculadora-visitantes/" class="btn-voltar-2">← Voltar 2</a>
 
   <header>
     <nav>
