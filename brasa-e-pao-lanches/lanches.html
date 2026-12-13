@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasa & Pão - Lanches</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .btn-voltar-portfolio {
+            position: fixed !important;
+            top: 12px !important;
+            left: 12px !important;
+            z-index: 2147483647 !important;
+            background: #6b7280 !important;
+            color: #fff !important;
+            text-decoration: none !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
+            padding: 9px 14px !important;
+            border-radius: 10px !important;
+            white-space: nowrap !important;
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            flex: none !important;
+        }
+
+        #avisoLoja {
+            display: none;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            background: #ff2222;
+            color: #fff;
+        }
+
+        #telaFechado {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            color: #fff;
+            z-index: 9998;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #telaFechado h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .admin-controle {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 12px;
+            color: #fff;
+        }
+
+        .btn-controle {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .ligado {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .desligado {
+            background: #ff2222;
+            color: #fff;
+        }
+
+        .status-badge {
+            background: #25D366;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        .status-badge.fechado {
+            background: #ff2222;
+        }
+
+        body {
+            background: #24261a00;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="https://natancardosotech.github.io/natancardosotech/" class="btn-voltar-portfolio" id="btnVoltarPortfolio"
+        title="Voltar para o portfólio">← Voltar</a>
+
+    <div id="avisoLoja"></div>
+
+    <div id="telaFechado">
+        <h1>🔒 Estamos Fechados</h1>
+        <p>Voltamos em breve! 🔥<br>Brasa & Pão - Mongaguá</p>
+        <p style="margin-top:15px; opacity:.7;">Aberto das 18h às 23h</p>
+        <button onclick="desbloquearAdmin()"
+            style="margin-top:25px; background:#333; color:#fff; border:1px solid #555; padding:10px 18px; border-radius:8px; cursor:pointer;">🔐
+            Sou Administrador</button>
+    </div>
+
+    <header>
+        <div class="logo">BRASA <span>& PÃO</span> <span id="badgeLoja" class="status-badge">● Aberto</span></div>
+        <input type="text" id="busca" placeholder="Buscar lanche, bebida, porção..." oninput="buscarProduto()">
+        <div class="header-btns">
+            <button onclick="abrirFavoritos()">❤️ Favoritos <span id="countFav">0</span></button>
+            <button onclick="abrirCarrinho()">🛒 Carrinho <span id="countCart">0</span></button>
+        </div>
+    </header>
+
+    <section class="banner-topo">
+        <img src="banner.jpg" alt="Brasa & Pão">
+        <div class="banner-texto">
+            <h1>🔥 BRASA & PÃO</h1>
+            <p>O melhor lanche de Mongaguá!</p>
+            <a href="#vitrine">Ver Cardápio 👇</a>
+        </div>
+    </section>
+
+    <div class="categorias">
+        <button class="ativo" onclick="filtrarPorCategoria('Todos', this)">Todos</button>
+        <button onclick="filtrarPorCategoria('Lanches', this)">🍔 Lanches</button>
+        <button onclick="filtrarPorCategoria('Bebidas', this)">🥤 Bebidas</button>
+        <button onclick="filtrarPorCategoria('Porções', this)">🍟 Porções</button>
+        <button onclick="filtrarPorCategoria('Sobremesas', this)">🍰 Sobremesas</button>
+    </div>
+
+    <main id="vitrine">
+        <h2>🔥 Destaques</h2>
+        <div class="carrossel-wrap" data-cat="Destaques">
+            <button class="seta-esquerda">❮</button>
+            <div class="carrossel" id="carrossel-destaques"></div>
+            <button class="seta-direita">❯</button>
+        </div>
+        <h2>🍔 Lanches</h2>
+        <div class="carrossel-wrap" data-cat="Lanches">
+            <button class="seta-esquerda">❮</button>
+            <div class="carrossel" id="carrossel-lanches"></div>
+            <button class="seta-direita">❯</button>
+        </div>
+        <h2>🥤 Bebidas</h2>
+        <div class="carrossel-wrap" data-cat="Bebidas">
+            <button class="seta-esquerda">❮</button>
+            <div class="carrossel" id="carrossel-bebidas"></div>
+            <button class="seta-direita">❯</button>
+        </div>
+        <h2>🍟 Porções</h2>
+        <div class="carrossel-wrap" data-cat="Porções">
+            <button class="seta-esquerda">❮</button>
+            <div class="carrossel" id="carrossel-porcoes"></div>
+            <button class="seta-direita">❯</button>
+        </div>
+        <h2>🍰 Sobremesas</h2>
+        <div class="carrossel-wrap" data-cat="Sobremesas">
+            <button class="seta-esquerda">❮</button>
+            <div class="carrossel" id="carrossel-sobremesas"></div>
+            <button class="seta-direita">❯</button>
+        </div>
+        <div id="bloco-favoritos">
+            <h2>❤️ Favoritos</h2>
+            <div class="carrossel-wrap" data-cat="Favoritos">
+                <button class="seta-esquerda">❮</button>
+                <div class="carrossel" id="carrossel-favoritos"></div>
+                <button class="seta-direita">❯</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="carrinhoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Seu Pedido</h2>
+                <button onclick="fecharCarrinho()">X</button>
+            </div>
+            <div id="itensCarrinho"></div>
+            <div class="entrega-opcoes" id="entregaOpcoes">
+                <label id="labelEntrega">
+                    <input type="radio" name="tipo" value="Entrega" checked onchange="calcularTotal()"> Entrega - R$
+                    5,00
+                </label>
+                <label>
+                    <input type="radio" name="tipo" value="Retirada" onchange="calcularTotal()"> Retirada - Grátis
+                </label>
+            </div>
+            <input id="nomeCliente" placeholder="Seu nome *">
+            <input id="enderecoCliente" placeholder="Seu endereço (se for entrega)">
+            <input id="obsCliente" placeholder="Observação (ex: sem cebola)">
+            <div class="totais">
+                <p>Subtotal: <b id="subtotal">R$ 0,00</b></p>
+                <p>Entrega: <b id="valorEntrega">R$ 5,00</b></p>
+                <p class="total">Total: <b id="totalFinal">R$ 0,00</b></p>
+            </div>
+            <div class="pix-box">
+                <p>💳 Pagamento via PIX</p>
+                <p>Chave: <b>brasaepao@email.com</b></p>
+                <button onclick="copiarPIX()">Copiar PIX</button>
+            </div>
+            <button class="finalizar" onclick="finalizarPedido()">📲 Enviar Pedido para WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="favModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>❤️ Meus Favoritos</h2>
+                <button onclick="fecharFavoritos()">X</button>
+            </div>
+            <div id="itensFavoritos"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🔥 Brasa & Pão - Aberto das 18h às 23h</p>
+        <p>📍 Mongaguá - SP | 📲 WhatsApp: (11) XXXXX-XXXX</p>
+        <button onclick="loginAdmin()">🔐 Área Admin</button>
+        <p
+            style="font-size:13px;color:#ccc;background:#1a1a1a;border:1px solid #444;border-radius:10px;padding:10px;margin:10px auto 0;max-width:520px;line-height:1.4;text-align:center;">
+            Este é um modelo de demonstração. Você pode navegar e testar tudo à vontade com a senha 1234. Nenhum pedido
+            ou dado é real.</p>
+        <div id="adminArea" style="display:none; margin-top:15px; text-align:left;"></div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== BOTÃO VOLTAR NUNCA SOME =====
+        function garantirBotaoVoltar() {
+            let btn = document.getElementById('btnVoltarPortfolio');
+            if (!btn) {
+                btn = document.createElement('a');
+                btn.id = 'btnVoltarPortfolio';
+                btn.className = 'btn-voltar-portfolio';
+                btn.href = 'https://natancardosotech.github.io/natancardosotech/';
+                btn.title = 'Voltar para o portfólio';
+                btn.textContent = '← Voltar';
+                document.body.prepend(btn);
+            }
+            btn.style.display = 'inline-block';
+            btn.style.visibility = 'visible';
+            btn.style.opacity = '1';
+            btn.style.zIndex = '2147483647';
+            if (document.body.firstChild !== btn) {
+                document.body.prepend(btn);
+            }
+        }
+        garantirBotaoVoltar();
+        window.addEventListener('pageshow', garantirBotaoVoltar);
+        window.addEventListener('focus', garantirBotaoVoltar);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) garantirBotaoVoltar(); });
+        setInterval(garantirBotaoVoltar, 1000);
+        new MutationObserver(garantirBotaoVoltar).observe(document.body, { childList: true, subtree: true });
+
+        function getStatus() {
+            return {
+                entrega: localStorage.getItem('brasa_entrega') !== 'off',
+                aberta: localStorage.getItem('brasa_aberta') !== 'fechada'
+            };
+        }
+        function isAdmin() { return sessionStorage.getItem('brasa_admin') === 'sim'; }
+        function desbloquearAdmin() {
+            const senha = prompt('Senha do ADM:');
+            if (senha === '1234') {
+                sessionStorage.setItem('brasa_admin', 'sim');
+                alert('Bem-vindo, ADM!');
+                document.getElementById('adminArea').style.display = 'block';
+                atualizarStatusLoja();
+            } else if (senha !== null) { alert('Senha errada!'); }
+        }
+        function atualizarStatusLoja() {
+            const s = getStatus();
+            const aviso = document.getElementById('avisoLoja');
+            const tela = document.getElementById('telaFechado');
+            const badge = document.getElementById('badgeLoja');
+            const labelEntrega = document.getElementById('labelEntrega');
+            if (isAdmin()) {
+                tela.style.display = 'none';
+                aviso.style.display = 'block';
+                aviso.textContent = '👀 Você está vendo como ADM - Loja está FECHADA para os clientes';
+                aviso.style.background = '#333';
+                if (badge) { badge.textContent = '● Fechado (visão ADM)'; badge.classList.add('fechado'); }
+                renderAdminControle();
+                garantirBotaoVoltar();
+                return;
+            }
+            if (!s.aberta) {
+                tela.style.display = 'flex';
+                aviso.style.display = 'block';
+                aviso.textContent = '🔒 Loja fechada no momento. Voltamos em breve!';
+                aviso.style.background = '#ff2222';
+                badge.textContent = '● Fechado';
+                badge.classList.add('fechado');
+            } else {
+                tela.style.display = 'none';
+                badge.textContent = '● Aberto';
+                badge.classList.remove('fechado');
+                if (!s.entrega) {
+                    aviso.style.display = 'block';
+                    aviso.textContent = '⚠️ Hoje SEM ENTREGA - Apenas Retirada';
+                    aviso.style.background = '#ff9800';
+                    if (labelEntrega) labelEntrega.style.display = 'none';
+                    const retirada = document.querySelector('input[name="tipo"][value="Retirada"]');
+                    if (retirada) retirada.checked = true;
+                    if (typeof calcularTotal === 'function') calcularTotal();
+                } else {
+                    aviso.style.display = 'none';
+                    if (labelEntrega) labelEntrega.style.display = '';
+                }
+            }
+            renderAdminControle();
+            garantirBotaoVoltar();
+        }
+        function toggleEntrega() { localStorage.setItem('brasa_entrega', getStatus().entrega ? 'off' : 'on'); atualizarStatusLoja(); }
+        function toggleLoja() { localStorage.setItem('brasa_aberta', getStatus().aberta ? 'fechada' : 'aberta'); atualizarStatusLoja(); }
+        function renderAdminControle() {
+            const area = document.getElementById('adminArea');
+            if (!area || area.style.display === 'none') return;
+            if (!document.getElementById('controleLojaBox')) {
+                const div = document.createElement('div');
+                div.id = 'controleLojaBox';
+                div.className = 'admin-controle';
+                area.prepend(div);
+            }
+            const s = getStatus();
+            document.getElementById('controleLojaBox').innerHTML = `
+          <h3>🎛️ Controle da Loja</h3>
+          <button class="btn-controle ${s.entrega ? 'ligado' : 'desligado'}" onclick="toggleEntrega()">🛵 Entrega: ${s.entrega ? 'LIGADA ✅' : 'DESLIGADA ❌'}</button>
+          <button class="btn-controle ${s.aberta ? 'ligado' : 'desligado'}" onclick="toggleLoja()">🏪 Loja: ${s.aberta ? 'ABERTA ✅' : 'FECHADA 🔒'}</button>
+          <p style="font-size:13px; opacity:.7; margin-top:8px;">Mudança vale na hora para quem está no site.</p>
+        `;
+        }
+        document.addEventListener('DOMContentLoaded', atualizarStatusLoja);
+        setInterval(atualizarStatusLoja, 3000);
+        const obs = new MutationObserver(() => { if (document.getElementById('adminArea').style.display !== 'none') renderAdminControle(); });
+        obs.observe(document.getElementById('adminArea'), { attributes: true, attributeFilter: ['style'] });
+    </script>
+</body>
+
+</html>
